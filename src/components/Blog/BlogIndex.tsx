@@ -22,8 +22,11 @@ export default async function BlogIndex({ page }: { page: number }) {
       getCategories(),
       page === 1 ? getStickyPosts() : Promise.resolve([]),
     ]);
-  } catch {
-    cmsDown = true; // already logged; render the empty state instead of failing the build
+  } catch (error) {
+    // At build time render the empty state so the build doesn't fail. At runtime, rethrow so
+    // ISR keeps serving the last good page instead of caching an empty one.
+    if (process.env.NEXT_PHASE !== "phase-production-build") throw error;
+    cmsDown = true;
   }
 
   if (!cmsDown && !list && page > 1) notFound();
