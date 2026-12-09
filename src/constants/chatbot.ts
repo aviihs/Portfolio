@@ -192,7 +192,7 @@ export const CHAT_KNOWLEDGE: KnowledgeEntry[] = [
       np: "शिव ब्लगमा डेभलपमेन्ट, डिजाइन, SEO, React, Next.js र WordPress बारे लेख्छन्।",
       roman: "Shiva blog ma development, design, SEO, React, Next.js ra WordPress barema lekhchhan.",
     },
-    links: [{ label: "Blogs", href: "/blogs" }],
+    links: [{ label: "Blog", href: "/blog" }],
   },
   {
     id: "location",
