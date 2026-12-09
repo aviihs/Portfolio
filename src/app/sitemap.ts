@@ -1,77 +1,37 @@
 import type { MetadataRoute } from "next";
 import { SITE_PAGES, SITE_URL } from "../constants/seo";
-import {
-  fetchWordPressGraphQL,
-  GET_BLOGS_FOR_SITEMAP,
-} from "../lib/wordpress";
+import { getAllPostSlugs, getCategories } from "../lib/wordpress-cms/api";
+import { gmtToDate } from "../lib/wordpress-cms/format";
 
-type SitemapBlog = {
-  slug: string;
-  modified: string;
-};
-
-type SitemapResponse = {
-  posts: {
-    pageInfo: {
-      hasNextPage: boolean;
-      endCursor: string | null;
-    };
-    nodes: SitemapBlog[];
-  };
-};
-
-async function getAllBlogsForSitemap(): Promise<SitemapBlog[]> {
-  const blogs: SitemapBlog[] = [];
-
-  let after: string | null = null;
-  let hasNextPage = true;
-
-  while (hasNextPage) {
-    const data = await fetchWordPressGraphQL<SitemapResponse>(
-      GET_BLOGS_FOR_SITEMAP,
-      {
-        first: 100,
-        after,
-      },
-      {
-        // revalidate: 0,
-        revalidate: 3600,
-      }
-    );
-
-    if (!data?.posts) {
-      break;
-    }
-
-    blogs.push(...data.posts.nodes);
-
-    hasNextPage = data.posts.pageInfo.hasNextPage;
-    after = data.posts.pageInfo.endCursor;
-  }
-
-  return blogs;
-}
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = SITE_PAGES.map((page) => ({
     url: `${SITE_URL}${page.path}`,
     lastModified: new Date(),
-    changeFrequency:
-      page.path === "/blogs" ? "weekly" : "monthly",
+    changeFrequency: page.path === "/blog" ? "weekly" : "monthly",
     priority: page.priority,
   }));
 
   let blogPages: MetadataRoute.Sitemap = [];
-
   try {
-    const blogs = await getAllBlogsForSitemap();
-
-    blogPages = blogs.map((blog) => ({
-      url: `${SITE_URL}/blogs/${blog.slug}`,
-      lastModified: new Date(blog.modified),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    }));
+    const [posts, categories] = await Promise.all([getAllPostSlugs(), getCategories()]);
+    blogPages = [
+      ...posts.map((p) => ({
+        url: `${SITE_URL}/blog/${p.slug}`,
+        lastModified: gmtToDate(p.modifiedGmt),
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      })),
+      ...categories
+        .filter((c) => (c.count ?? 0) > 0)
+        .map((c) => ({
+          url: `${SITE_URL}/blog/category/${c.slug}`,
+          lastModified: new Date(),
+          changeFrequency: "weekly" as const,
+          priority: 0.5,
+        })),
+    ];
   } catch (error) {
     console.error("Failed to generate blog sitemap:", error);
   }

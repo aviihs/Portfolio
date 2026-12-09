@@ -50,8 +50,8 @@ export const SITE_PAGES = [
     priority: 0.9,
   },
   {
-    path: "/blogs",
-    title: "Blogs",
+    path: "/blog",
+    title: "Blog",
     description:
       "Read Shiva Bhusal's notes on development, design, SEO, React, Next.js, WordPress, and building digital products.",
     priority: 0.8,

@@ -51,8 +51,8 @@ export const NAV_ITEMS = [
     icon: AiOutlineFundProjectionScreen,
   },
   {
-    path: "/blogs",
-    label: "Blogs",
+    path: "/blog",
+    label: "Blog",
     icon: CgFileDocument,
   },
   {
