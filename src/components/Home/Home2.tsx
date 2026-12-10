@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
-import myImg from "../../Assets/avatar.svg";
+import Image from "next/image";
+import myImg from "../../Assets/shiva.avif";
 import Tilt from "react-parallax-tilt";
 
 function Home2() {
@@ -51,8 +52,54 @@ function Home2() {
             transition={{ duration: 0.6 }}
             className="mx-auto w-full max-w-sm"
           >
-            <Tilt>
-              <img src={myImg.src} className="w-full" alt="avatar" />
+            <Tilt
+              tiltMaxAngleX={7}
+              tiltMaxAngleY={7}
+              perspective={1100}
+              scale={1.02}
+              glareEnable
+              glareMaxOpacity={0.18}
+              glareColor="#ffffff"
+              glarePosition="all"
+              glareBorderRadius="1.75rem"
+              transitionSpeed={900}
+            >
+              <figure className="group relative m-0">
+                {/* Glow that intensifies on hover */}
+                <div
+                  aria-hidden
+                  className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-mintGlass/40 via-violetMist/30 to-amberSoft/30 opacity-50 blur-2xl transition duration-500 group-hover:opacity-90 group-hover:blur-3xl"
+                />
+
+                {/* Gradient frame */}
+                <div className="relative rounded-[1.75rem] bg-gradient-to-br from-mintGlass/70 via-white/10 to-violetMist/70 p-[2px] shadow-2xl shadow-black/40 transition duration-500 group-hover:from-mintGlass group-hover:to-violetMist">
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-[1.65rem] bg-ink">
+                    <Image
+                      src={myImg}
+                      alt="Shiva Bhusal"
+                      fill
+                      sizes="(min-width: 1024px) 384px, 90vw"
+                      className="object-cover object-top grayscale-[25%] transition duration-700 ease-out group-hover:scale-110 group-hover:grayscale-0"
+                    />
+
+                    {/* Colour wash + bottom fade */}
+                    <div className="absolute inset-0 bg-gradient-to-tr from-violetMist/25 via-transparent to-mintGlass/20 mix-blend-soft-light transition-opacity duration-500 group-hover:opacity-0" />
+                    <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/85 to-transparent" />
+
+                    {/* Caption slides up on hover */}
+                    <figcaption className="absolute inset-x-4 bottom-4 flex translate-y-2 items-center justify-between gap-3 rounded-2xl border border-white/15 bg-ink/60 px-4 py-3 backdrop-blur-md transition duration-500 group-hover:translate-y-0">
+                      <span>
+                        <span className="block text-sm font-black text-white">Shiva Bhusal</span>
+                        <span className="block text-xs text-white/60">Full-stack developer · Nepal</span>
+                      </span>
+                      <span className="relative flex h-2.5 w-2.5">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mintGlass opacity-60" />
+                        <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-mintGlass" />
+                      </span>
+                    </figcaption>
+                  </div>
+                </div>
+              </figure>
             </Tilt>
           </motion.div>
       </div>
