@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { CgWebsite } from "react-icons/cg";
 import { BsArrowUpRight, BsGithub } from "react-icons/bs";
 import { FaGooglePlay } from "react-icons/fa";
+import { PartyPop, SHOT_IMAGE_CLASS, ShotOverlay } from "./ShotFx";
 import {
   PROJECT_CARD_ACCENT_STYLES,
   PROJECT_CARD_COPY,
@@ -83,6 +84,7 @@ function ProjectCards({
         </div>
       ) : browser && isStatic ? (
         <div className="relative px-4 pt-4">
+          <PartyPop />
           <div className="overflow-hidden rounded-xl border border-white/10 bg-ink shadow-xl shadow-black/40">
             <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.06] px-3 py-2">
               <span className="flex gap-1.5" aria-hidden="true">
@@ -100,9 +102,9 @@ function ProjectCards({
                 alt={`${title} website preview`}
                 fill
                 sizes="(min-width: 1280px) 400px, (min-width: 768px) 45vw, 90vw"
-                className="object-cover object-top transition duration-[900ms] ease-out group-hover:scale-[1.06]"
+                className={SHOT_IMAGE_CLASS}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-0" />
+              <ShotOverlay />
               {status && (
                 <span className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-2 rounded-full border border-white/15 bg-ink/85 px-3 py-1 text-[0.68rem] font-black uppercase tracking-wider text-mintGlass backdrop-blur">
                   <span className="relative flex h-2 w-2">

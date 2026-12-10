@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import ProjectCard from "./ProjectCards";
 import Particle from "../Particle";
+import { PartyPop, SHOT_IMAGE_CLASS, ShotOverlay } from "./ShotFx";
 import { FaGooglePlay, FaMusic } from "react-icons/fa";
 import { BsArrowUpRight, BsStars } from "react-icons/bs";
 import { fadeUp, viewportFadeUp } from "../../constants/animations";
@@ -68,8 +69,9 @@ function Projects() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Open ${FEATURED_PROJECT.title}`}
-              className="group block self-center no-underline"
+              className="group relative block self-center no-underline"
             >
+              <PartyPop />
               <div className="overflow-hidden rounded-[1.2rem] border border-white/10 bg-ink shadow-2xl shadow-black/40 transition duration-500 group-hover:-translate-y-1 group-hover:border-mintGlass/40 group-hover:shadow-glow">
                 <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.06] px-4 py-2.5">
                   <span className="flex gap-1.5" aria-hidden="true">
@@ -87,9 +89,10 @@ function Projects() {
                     alt={FEATURED_PROJECT.imageAlt}
                     fill
                     priority
-                    className="object-cover object-top transition duration-[900ms] ease-out group-hover:scale-[1.05]"
+                    className={SHOT_IMAGE_CLASS}
                     sizes="(min-width: 1024px) 50vw, 100vw"
                   />
+                  <ShotOverlay />
                 </div>
               </div>
             </a>
