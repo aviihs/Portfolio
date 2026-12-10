@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import ProjectCard from "./ProjectCards";
 import Particle from "../Particle";
 import ProjectLogo from "./ProjectLogo";
-import { PartyPop, SHOT_IMAGE_CLASS, ShotOverlay } from "./ShotFx";
+import { PartyPop, SHOT_IMAGE_CLASS, ShotOverlay } from "../Effects/PhotoFx";
 import { FaGooglePlay, FaMusic } from "react-icons/fa";
 import { BsArrowUpRight, BsStars } from "react-icons/bs";
 import { fadeUp, viewportFadeUp } from "../../constants/animations";
@@ -163,7 +163,7 @@ function Projects() {
           </div>
         </motion.section>
 
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2">
           {PROJECT_ITEMS.map((project) => (
             <ProjectCard
               key={project.title}

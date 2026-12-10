@@ -1,22 +1,17 @@
-import { FaBolt, FaHeartbeat, FaMotorcycle } from "react-icons/fa";
 import type { ProjectLogoData } from "../components/Projects/ProjectLogo";
 import loanlodgeLogo from "../Assets/Projects/logos/loanlodge.png";
 import madminersLogo from "../Assets/Projects/logos/madminers.png";
+import theeranLogo from "../Assets/Projects/logos/theeran.png";
 import restroLogo from "../Assets/Projects/logos/restro.png";
 import taskifyLogo from "../Assets/Projects/logos/taskify.png";
 import restro from "../Assets/Projects/restro.jpg";
-import bike from "../Assets/Projects/bike.png";
-import blog from "../Assets/Projects/blog.png";
-import chatify from "../Assets/Projects/chatify.png";
-import emotion from "../Assets/Projects/emotion.png";
-import leaf from "../Assets/Projects/leaf.png";
 import loanlodge from "../Assets/Projects/loanlodge.jpg";
 import madminers from "../Assets/Projects/madminers.jpg";
 import taskify from "../Assets/Projects/taskify.jpg";
 import theeran from "../Assets/Projects/theeran.jpg";
 
 export const PROJECT_STATS = [
-  ["10+", "Projects shipped"],
+  ["6", "Projects shipped"],
   ["Web + mobile + Figma", "Product surfaces"],
   ["Client + personal", "Real-world builds"],
 ];
@@ -93,15 +88,15 @@ export const PROJECT_ITEMS = [
     browser: true,
     status: "Live",
     title: "Theeran Store",
-    logo: { kind: "text", text: "T", from: "#2f8f66", to: "#14452f" } as ProjectLogoData,
+    logo: { kind: "image", src: theeranLogo, padded: true } as ProjectLogoData,
     description:
-      "An online store with a members-only catalogue: prices and products unlock after a customer signs up and verifies their email. Includes account area, order history and card payments.",
+      "An online grocery store with category browsing, product search, promotions and weekly discounts. The catalogue and prices unlock for verified customers, with account area, order history and card payments.",
     highlights: [
+      "Search, categories, promotions and weekly discounts",
       "Email-verified customer access to the catalogue",
       "WooCommerce checkout with myPOS card payments",
-      "Clean, responsive account and login experience",
     ],
-    tags: ["WordPress", "WooCommerce", "E-commerce", "Payments"],
+    tags: ["WordPress", "WooCommerce", "Grocery", "Payments"],
     url: "https://theeran.store",
     urlLabel: "theeran.store",
     ghLink: "#",
@@ -124,54 +119,6 @@ export const PROJECT_ITEMS = [
     tags: ["Flutter", "POS", "SaaS", "Restaurant tech"],
     url: "https://www.restronp.com",
     urlLabel: "restronp.com",
-    ghLink: "#",
-    demoLink: "#",
-    designLink: "#",
-  },
-  {
-    accent: "mint" as const,
-    imgPath: emotion,
-    title: "Swasthya Sewa",
-    logo: { kind: "icon", icon: FaHeartbeat, from: "#2dd4bf", to: "#0f766e" } as ProjectLogoData,
-    description:
-      "A healthcare-focused Flutter application concept that brings essential health services into a clearer, more approachable mobile experience.",
-    tags: ["Flutter", "Dart", "HealthTech"],
-    ghLink: "#",
-    demoLink: "#",
-    designLink: "#",
-  },
-  {
-    accent: "mint" as const,
-    imgPath: blog,
-    title: "Portfolio & Journal",
-    logo: { kind: "text", text: "Sb.", from: "#C770F0", to: "#6d3bd9" } as ProjectLogoData,
-    description:
-      "This Next.js portfolio combines project storytelling, a WordPress-powered blog, SEO-friendly pages, and a visual system designed to feel personal without losing clarity.",
-    tags: ["Next.js", "WordPress", "GraphQL", "SEO"],
-    ghLink: "https://github.com/aviihs/Portfolio",
-    demoLink: "https://bhusalshiva.com.np",
-    designLink: "#",
-  },
-  {
-    accent: "amber" as const,
-    imgPath: bike,
-    title: "Bike Management System",
-    logo: { kind: "icon", icon: FaMotorcycle, from: "#F7C873", to: "#e2761b" } as ProjectLogoData,
-    description:
-      "A practical Core PHP and MySQL admin system with CRUD workflows, authentication, database operations, and production-style data management.",
-    tags: ["Core PHP", "MySQL", "Admin panel", "CRUD"],
-    ghLink: "https://github.com/aviihs/php/tree/main/bikeManagementSystem",
-    demoLink: "https://bikemanagement.free.nf/",
-    designLink: "#",
-  },
-  {
-    accent: "violet" as const,
-    imgPath: leaf,
-    title: "WebSocket Chat",
-    logo: { kind: "icon", icon: FaBolt, from: "#8b7bff", to: "#4338ca" } as ProjectLogoData,
-    description:
-      "A real-time communication experiment exploring bidirectional updates, live message flow, and responsive client-server interactions.",
-    tags: ["WebSocket", "Node.js", "Real-time"],
     ghLink: "#",
     demoLink: "#",
     designLink: "#",
