@@ -1,6 +1,7 @@
 import type { ProjectLogoData } from "../components/Projects/ProjectLogo";
 import loanlodgeLogo from "../Assets/Projects/logos/loanlodge.png";
 import madminersLogo from "../Assets/Projects/logos/madminers.png";
+import theeranLogo from "../Assets/Projects/logos/theeran.png";
 import restroLogo from "../Assets/Projects/logos/restro.png";
 import taskifyLogo from "../Assets/Projects/logos/taskify.png";
 import restro from "../Assets/Projects/restro.jpg";
@@ -87,15 +88,15 @@ export const PROJECT_ITEMS = [
     browser: true,
     status: "Live",
     title: "Theeran Store",
-    logo: { kind: "text", text: "T", from: "#2f8f66", to: "#14452f" } as ProjectLogoData,
+    logo: { kind: "image", src: theeranLogo, padded: true } as ProjectLogoData,
     description:
-      "An online store with a members-only catalogue: prices and products unlock after a customer signs up and verifies their email. Includes account area, order history and card payments.",
+      "An online grocery store with category browsing, product search, promotions and weekly discounts. The catalogue and prices unlock for verified customers, with account area, order history and card payments.",
     highlights: [
+      "Search, categories, promotions and weekly discounts",
       "Email-verified customer access to the catalogue",
       "WooCommerce checkout with myPOS card payments",
-      "Clean, responsive account and login experience",
     ],
-    tags: ["WordPress", "WooCommerce", "E-commerce", "Payments"],
+    tags: ["WordPress", "WooCommerce", "Grocery", "Payments"],
     url: "https://theeran.store",
     urlLabel: "theeran.store",
     ghLink: "#",

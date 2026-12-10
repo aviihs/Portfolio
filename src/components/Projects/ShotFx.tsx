@@ -47,11 +47,11 @@ export function PartyPop() {
 export function ShotOverlay() {
   return (
     <>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-mintGlass/50 via-violetMist/30 to-amberSoft/50 mix-blend-overlay opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-mintGlass/40 via-violetMist/25 to-amberSoft/40 mix-blend-soft-light opacity-0 transition-opacity duration-500 group-hover:opacity-40" />
       <div className="shot-shine" />
     </>
   );
 }
 
 export const SHOT_IMAGE_CLASS =
-  "object-cover object-top saturate-[1.12] contrast-[1.04] transition duration-[900ms] ease-out group-hover:scale-[1.06] group-hover:saturate-[1.55] group-hover:contrast-[1.1] group-hover:brightness-[1.06]";
+  "object-cover object-top transition duration-[900ms] ease-out group-hover:scale-[1.05] group-hover:saturate-[1.08]";
