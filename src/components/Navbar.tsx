@@ -224,7 +224,7 @@ function NavBar() {
                             <span
                               className={`grid h-10 w-10 place-items-center rounded-xl border text-lg transition-colors ${
                                 active
-                                  ? "border-transparent bg-gradient-to-br from-accent via-brand to-pop text-white"
+                                  ? "border-transparent bg-accent text-ink"
                                   : "border-white/10 bg-white/[0.04] text-accent"
                               }`}
                             >

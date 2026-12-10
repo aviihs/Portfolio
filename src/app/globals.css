@@ -5,37 +5,37 @@
 @layer base {
   :root {
     color-scheme: light;
-    --ink: 250 249 255;
-    --fg: 24 22 51;
-    --brand: 139 92 246;
+    --ink: 248 250 252;
+    --fg: 15 23 42;
+    --brand: 99 102 241;
     --accent: 79 70 229;
-    --pop: 226 56 108;
+    --pop: 79 70 229;
     --warn: 183 121 31;
     --success-fg: 22 130 84;
     --info-fg: 37 99 190;
     --danger-fg: 190 45 60;
-    --bg-a: #fdfcff;
-    --bg-b: #f4f2ff;
-    --bg-c: #eae6ff;
-    --scroll-track: #ece9fb;
+    --bg-a: #f8fafc;
+    --bg-b: #f8fafc;
+    --bg-c: #f1f5f9;
+    --scroll-track: #e2e8f0;
     --particle-filter: invert(1) opacity(0.3);
   }
 
   .dark {
     color-scheme: dark;
-    --ink: 10 10 30;
+    --ink: 11 15 26;
     --fg: 255 255 255;
-    --brand: 167 139 250;
-    --accent: 142 148 255;
-    --pop: 255 123 163;
+    --brand: 129 140 248;
+    --accent: 129 140 248;
+    --pop: 129 140 248;
     --warn: 255 196 87;
     --success-fg: 110 220 160;
     --info-fg: 130 180 255;
     --danger-fg: 255 130 140;
-    --bg-a: #0a0a1e;
-    --bg-b: #121035;
-    --bg-c: #1b1148;
-    --scroll-track: #121035;
+    --bg-a: #0b0f1a;
+    --bg-b: #0b0f1a;
+    --bg-c: #0f1524;
+    --scroll-track: #0f1524;
     --particle-filter: none;
   }
 
@@ -82,10 +82,8 @@
 /* Shared page backdrop (replaces the per-page gradient strings). */
 .page-bg {
   background:
-    radial-gradient(circle at 10% 6%, rgb(var(--accent) / 0.26), transparent 32%),
-    radial-gradient(circle at 90% 12%, rgb(var(--pop) / 0.18), transparent 30%),
-    radial-gradient(circle at 78% 78%, rgb(var(--brand) / 0.2), transparent 32%),
-    linear-gradient(135deg, var(--bg-a) 0%, var(--bg-b) 50%, var(--bg-c) 100%);
+    radial-gradient(ellipse at 50% -10%, rgb(var(--accent) / 0.12), transparent 55%),
+    linear-gradient(180deg, var(--bg-a) 0%, var(--bg-c) 100%);
 }
 
 #tsparticles {
@@ -159,10 +157,10 @@ html:not(.dark) [class*="bg-white/[0.05"],
 html:not(.dark) [class*="bg-white/[0.06"] {
   background-color: rgb(255 255 255 / 0.82);
   box-shadow:
-    0 1px 2px rgb(79 70 229 / 0.06),
-    0 14px 36px -14px rgb(79 70 229 / 0.2);
+    0 1px 2px rgb(15 23 42 / 0.05),
+    0 14px 36px -14px rgb(15 23 42 / 0.12);
 }
 
 html:not(.dark) [class*="border-white/10"] {
-  border-color: rgb(79 70 229 / 0.14);
+  border-color: rgb(15 23 42 / 0.1);
 }

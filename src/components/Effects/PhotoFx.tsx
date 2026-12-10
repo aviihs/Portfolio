@@ -47,7 +47,7 @@ export function PartyPop() {
 export function ShotOverlay() {
   return (
     <>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-accent/40 via-brand/25 to-pop/40 mix-blend-soft-light opacity-0 transition-opacity duration-500 group-hover:opacity-40" />
+      <div className="pointer-events-none absolute inset-0 bg-accent/25 mix-blend-soft-light opacity-0 transition-opacity duration-500 group-hover:opacity-40" />
       <div className="shot-shine" />
     </>
   );
