@@ -15,10 +15,11 @@ const config: Config = {
         ink: "rgb(var(--ink) / <alpha-value>)",
         brand: {
           DEFAULT: "rgb(var(--brand) / <alpha-value>)",
-          deep: "#585C83",
-          dark: "#3E425F",
+          deep: "#4F46E5",
+          dark: "#3730A3",
         },
         accent: "rgb(var(--accent) / <alpha-value>)",
+        pop: "rgb(var(--pop) / <alpha-value>)",
         warn: "rgb(var(--warn) / <alpha-value>)",
         success: { DEFAULT: "#3B8A5A", fg: "rgb(var(--success-fg) / <alpha-value>)" },
         info: { DEFAULT: "#3F74AD", fg: "rgb(var(--info-fg) / <alpha-value>)" },

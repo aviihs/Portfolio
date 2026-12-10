@@ -1,6 +1,6 @@
 /** Hover effects for project screenshots: confetti pop, colour wash and a shine sweep. */
 
-const COLORS = ["#AEB2E0", "#7A7EA3", "#DDB265", "#ffffff", "#7CCB9B", "#8DB6E3"];
+const COLORS = ["#8E94FF", "#A78BFA", "#FF7BA3", "#FFC457", "#ffffff", "#6EDCA0"];
 
 // Deterministic (no Math.random) so server and client markup match.
 const PIECES = Array.from({ length: 24 }, (_, i) => {
@@ -47,7 +47,7 @@ export function PartyPop() {
 export function ShotOverlay() {
   return (
     <>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-accent/40 via-brand/25 to-warn/40 mix-blend-soft-light opacity-0 transition-opacity duration-500 group-hover:opacity-40" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-accent/40 via-brand/25 to-pop/40 mix-blend-soft-light opacity-0 transition-opacity duration-500 group-hover:opacity-40" />
       <div className="shot-shine" />
     </>
   );
