@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import ProjectCard from "./ProjectCards";
 import Particle from "../Particle";
+import ProjectLogo from "./ProjectLogo";
 import { PartyPop, SHOT_IMAGE_CLASS, ShotOverlay } from "./ShotFx";
 import { FaGooglePlay, FaMusic } from "react-icons/fa";
 import { BsArrowUpRight, BsStars } from "react-icons/bs";
@@ -103,9 +104,12 @@ function Projects() {
               <span className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-white/45">
                 {FEATURED_PROJECT.eyebrow}
               </span>
-              <h2 className="text-3xl font-black sm:text-5xl">
-                {FEATURED_PROJECT.title}
-              </h2>
+              <div className="flex items-center gap-4">
+                <ProjectLogo logo={FEATURED_PROJECT.logo} name={FEATURED_PROJECT.title} size="lg" />
+                <h2 className="text-3xl font-black sm:text-5xl">
+                  {FEATURED_PROJECT.title}
+                </h2>
+              </div>
               <p className="mt-4 text-sm leading-7 text-white/65 sm:text-base">
                 {FEATURED_PROJECT.description}
               </p>

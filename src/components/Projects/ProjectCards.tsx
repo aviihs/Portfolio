@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { CgWebsite } from "react-icons/cg";
 import { BsArrowUpRight, BsGithub } from "react-icons/bs";
 import { FaGooglePlay } from "react-icons/fa";
+import ProjectLogo, { type ProjectLogoData } from "./ProjectLogo";
 import { PartyPop, SHOT_IMAGE_CLASS, ShotOverlay } from "./ShotFx";
 import {
   PROJECT_CARD_ACCENT_STYLES,
@@ -21,6 +22,7 @@ type ProjectCardProps = {
   highlights?: string[];
   imgPath?: StaticImageData | { src: string } | string;
   isBlog?: boolean;
+  logo?: ProjectLogoData;
   playLink?: string;
   status?: string;
   tags?: string[];
@@ -44,6 +46,7 @@ function ProjectCards({
   highlights,
   imgPath,
   isBlog,
+  logo,
   playLink,
   status,
   tags,
@@ -132,21 +135,24 @@ function ProjectCards({
       )}
 
       <div className="relative flex flex-1 flex-col p-5">
-        <h3 className="mb-3 text-xl font-black leading-snug">
-          {hasLive ? (
-            <a
-              href={liveLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-white no-underline after:absolute after:inset-0 after:z-0 after:content-[''] hover:text-mintGlass"
-            >
-              {title}
-              <BsArrowUpRight className="text-base opacity-60 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
-            </a>
-          ) : (
-            title
-          )}
-        </h3>
+        <div className="mb-4 flex items-center gap-3">
+          {logo && <ProjectLogo logo={logo} name={title} />}
+          <h3 className="min-w-0 text-xl font-black leading-snug">
+            {hasLive ? (
+              <a
+                href={liveLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-white no-underline after:absolute after:inset-0 after:z-0 after:content-[''] hover:text-mintGlass"
+              >
+                {title}
+                <BsArrowUpRight className="text-base opacity-60 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
+              </a>
+            ) : (
+              title
+            )}
+          </h3>
+        </div>
 
         {tags && tags.length > 0 && (
           <div className="mb-4 flex flex-wrap gap-2">

@@ -1,9 +1,15 @@
+import { FaBolt, FaHeartbeat, FaMotorcycle } from "react-icons/fa";
+import type { ProjectLogoData } from "../components/Projects/ProjectLogo";
+import loanlodgeLogo from "../Assets/Projects/logos/loanlodge.png";
+import madminersLogo from "../Assets/Projects/logos/madminers.png";
+import restroLogo from "../Assets/Projects/logos/restro.png";
+import taskifyLogo from "../Assets/Projects/logos/taskify.png";
+import restro from "../Assets/Projects/restro.jpg";
 import bike from "../Assets/Projects/bike.png";
 import blog from "../Assets/Projects/blog.png";
 import chatify from "../Assets/Projects/chatify.png";
 import emotion from "../Assets/Projects/emotion.png";
 import leaf from "../Assets/Projects/leaf.png";
-import mobile from "../Assets/Projects/mobile.png";
 import loanlodge from "../Assets/Projects/loanlodge.jpg";
 import madminers from "../Assets/Projects/madminers.jpg";
 import taskify from "../Assets/Projects/taskify.jpg";
@@ -17,6 +23,7 @@ export const PROJECT_STATS = [
 
 export const FEATURED_PROJECT = {
   title: "Taskify",
+  logo: { kind: "image", src: taskifyLogo, padded: true } as ProjectLogoData,
   eyebrow: "Product · Mobile + Web + API",
   image: taskify,
   imageAlt: "Taskify landing page showing the mobile app with projects and tasks",
@@ -45,6 +52,7 @@ export const PROJECT_ITEMS = [
     browser: true,
     status: "Live on Google Play",
     title: "Mad Miners",
+    logo: { kind: "image", src: madminersLogo } as ProjectLogoData,
     description:
       "A real-time multiplayer mining game: up to 12 miners dig through the same mine, dodge hidden volcanoes, TNT and lava, and race to break the treasure first. The server is authoritative, so the map and hazards can't be cheated, and bots fill empty seats.",
     highlights: [
@@ -65,6 +73,7 @@ export const PROJECT_ITEMS = [
     browser: true,
     status: "Client work · Live",
     title: "Loan Lodge",
+    logo: { kind: "image", src: loanlodgeLogo, padded: true } as ProjectLogoData,
     description:
       "Website for a Melbourne mortgage brokerage, built for a client through Upwork. A fast lead-capture flow sits front and centre, with service pages, a borrowing calculator and a clear path to booking a call.",
     highlights: [
@@ -84,6 +93,7 @@ export const PROJECT_ITEMS = [
     browser: true,
     status: "Live",
     title: "Theeran Store",
+    logo: { kind: "text", text: "T", from: "#2f8f66", to: "#14452f" } as ProjectLogoData,
     description:
       "An online store with a members-only catalogue: prices and products unlock after a customer signs up and verifies their email. Includes account area, order history and card payments.",
     highlights: [
@@ -98,12 +108,22 @@ export const PROJECT_ITEMS = [
     designLink: "#",
   },
   {
-    accent: "violet" as const,
-    imgPath: mobile,
+    accent: "mint" as const,
+    imgPath: restro,
+    browser: true,
+    status: "Live",
     title: "Restro Nepal",
+    logo: { kind: "image", src: restroLogo, padded: true } as ProjectLogoData,
     description:
-      "A Flutter restaurant experience focused on browsing food, discovering local places, and creating a smooth mobile ordering flow.",
-    tags: ["Flutter", "Dart", "Mobile UI"],
+      "Cloud restaurant management and POS billing software for Nepal. Restaurants run menus, orders, KOT/BOT, tables, inventory, staff, payments and reports from one dashboard, on the web, a tablet or a phone.",
+    highlights: [
+      "Dine-in, takeaway and delivery order flows",
+      "QR menus, KOT/BOT printing and table management",
+      "Mobile experience built with Flutter",
+    ],
+    tags: ["Flutter", "POS", "SaaS", "Restaurant tech"],
+    url: "https://www.restronp.com",
+    urlLabel: "restronp.com",
     ghLink: "#",
     demoLink: "#",
     designLink: "#",
@@ -112,6 +132,7 @@ export const PROJECT_ITEMS = [
     accent: "mint" as const,
     imgPath: emotion,
     title: "Swasthya Sewa",
+    logo: { kind: "icon", icon: FaHeartbeat, from: "#2dd4bf", to: "#0f766e" } as ProjectLogoData,
     description:
       "A healthcare-focused Flutter application concept that brings essential health services into a clearer, more approachable mobile experience.",
     tags: ["Flutter", "Dart", "HealthTech"],
@@ -123,6 +144,7 @@ export const PROJECT_ITEMS = [
     accent: "mint" as const,
     imgPath: blog,
     title: "Portfolio & Journal",
+    logo: { kind: "text", text: "Sb.", from: "#C770F0", to: "#6d3bd9" } as ProjectLogoData,
     description:
       "This Next.js portfolio combines project storytelling, a WordPress-powered blog, SEO-friendly pages, and a visual system designed to feel personal without losing clarity.",
     tags: ["Next.js", "WordPress", "GraphQL", "SEO"],
@@ -134,6 +156,7 @@ export const PROJECT_ITEMS = [
     accent: "amber" as const,
     imgPath: bike,
     title: "Bike Management System",
+    logo: { kind: "icon", icon: FaMotorcycle, from: "#F7C873", to: "#e2761b" } as ProjectLogoData,
     description:
       "A practical Core PHP and MySQL admin system with CRUD workflows, authentication, database operations, and production-style data management.",
     tags: ["Core PHP", "MySQL", "Admin panel", "CRUD"],
@@ -145,6 +168,7 @@ export const PROJECT_ITEMS = [
     accent: "violet" as const,
     imgPath: leaf,
     title: "WebSocket Chat",
+    logo: { kind: "icon", icon: FaBolt, from: "#8b7bff", to: "#4338ca" } as ProjectLogoData,
     description:
       "A real-time communication experiment exploring bidirectional updates, live message flow, and responsive client-server interactions.",
     tags: ["WebSocket", "Node.js", "Real-time"],
