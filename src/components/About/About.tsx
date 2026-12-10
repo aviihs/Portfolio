@@ -26,7 +26,7 @@ function About() {
     <>
       <Particle />
       <main className="min-h-screen overflow-hidden px-4 py-28 text-white sm:px-6 lg:px-8">
-        <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_12%_10%,rgba(174,178,224,0.16),transparent_28%),radial-gradient(circle_at_88%_12%,rgba(122,126,163,0.18),transparent_28%),radial-gradient(circle_at_70%_52%,rgba(221,178,101,0.1),transparent_26%),linear-gradient(135deg,#0E1020_0%,#171A30_48%,#1D2040_100%)]" />
+        <div className="pointer-events-none fixed inset-0 -z-10 page-bg" />
         <div className="mx-auto max-w-7xl">
           <section className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
             <motion.div

@@ -21,7 +21,7 @@ import {
 function Projects() {
   return (
     <main className="min-h-screen overflow-hidden px-4 py-28 text-white sm:px-6 lg:px-8">
-      <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_12%_10%,rgba(174,178,224,0.16),transparent_28%),radial-gradient(circle_at_92%_6%,rgba(221,178,101,0.12),transparent_24%),radial-gradient(circle_at_76%_36%,rgba(122,126,163,0.16),transparent_28%),linear-gradient(135deg,#0E1020_0%,#171A30_48%,#1D2040_100%)]" />
+      <div className="pointer-events-none fixed inset-0 -z-10 page-bg" />
       <Particle />
       <div className="mx-auto max-w-7xl">
         <motion.section
@@ -80,7 +80,7 @@ function Projects() {
                     <span className="h-2.5 w-2.5 rounded-full bg-[#C0952F]" />
                     <span className="h-2.5 w-2.5 rounded-full bg-success" />
                   </span>
-                  <span className="ml-2 min-w-0 flex-1 truncate rounded-md bg-black/30 px-3 py-1 text-center text-xs text-white/50">
+                  <span className="ml-2 min-w-0 flex-1 truncate rounded-md bg-white/[0.08] px-3 py-1 text-center text-xs text-white/50">
                     {FEATURED_PROJECT.urlLabel}
                   </span>
                 </div>

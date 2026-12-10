@@ -4,7 +4,7 @@ import preloader from "../Assets/pre.svg";
 function Pre({ load }: { load: boolean }) {
   return (
     <div
-      className={`pointer-events-none fixed inset-0 z-[999999] grid place-items-center bg-[#0E1020] transition-opacity duration-500 ${
+      className={`pointer-events-none fixed inset-0 z-[999999] grid place-items-center bg-ink transition-opacity duration-500 ${
         load ? "opacity-100" : "opacity-0"
       }`}
     >

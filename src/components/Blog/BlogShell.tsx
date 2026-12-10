@@ -11,7 +11,7 @@ export default function BlogShell({
 }) {
   return (
     <main className="min-h-screen overflow-hidden px-4 py-24 text-white sm:px-6 lg:px-8">
-      <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_20%_10%,rgba(174,178,224,0.14),transparent_28%),radial-gradient(circle_at_80%_15%,rgba(122,126,163,0.18),transparent_30%),linear-gradient(135deg,#0E1020_0%,#171A30_48%,#1D2040_100%)]" />
+      <div className="pointer-events-none fixed inset-0 -z-10 page-bg" />
       <Particle />
       <div className={`mx-auto ${narrow ? "max-w-5xl" : "max-w-7xl"}`}>
         {children}

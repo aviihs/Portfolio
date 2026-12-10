@@ -26,7 +26,7 @@ export default function ProjectLogo({
 
   if (logo.kind === "image") {
     return (
-      <span className={`${base} ${logo.padded ? "bg-white p-1.5" : "bg-ink"}`}>
+      <span className={`${base} ${logo.padded ? "bg-[#ffffff] p-1.5" : "bg-ink"}`}>
         <Image
           src={logo.src}
           alt={`${name} logo`}

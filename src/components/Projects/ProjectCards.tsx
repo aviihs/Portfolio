@@ -99,7 +99,7 @@ function ProjectCards({
                 <span className="h-2.5 w-2.5 rounded-full bg-[#C0952F]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-success" />
               </span>
-              <span className="ml-2 min-w-0 flex-1 truncate rounded-md bg-black/30 px-3 py-1 text-center text-[0.68rem] text-white/50">
+              <span className="ml-2 min-w-0 flex-1 truncate rounded-md bg-white/[0.08] px-3 py-1 text-center text-[0.68rem] text-white/50">
                 {urlLabel ?? title}
               </span>
             </div>
