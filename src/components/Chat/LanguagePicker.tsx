@@ -23,7 +23,7 @@ function LanguagePicker({
             key={language.id}
             type="button"
             onClick={() => onSelect(language.id)}
-            className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-left transition hover:border-mintGlass/40 hover:bg-white/[0.07]"
+            className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-left transition hover:border-accent/40 hover:bg-white/[0.07]"
           >
             <span className="text-sm font-bold text-white">{language.label}</span>
             <span className="text-xs text-white/40">{language.hint}</span>

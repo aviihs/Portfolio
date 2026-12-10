@@ -16,11 +16,11 @@ function Home2() {
             transition={{ duration: 0.55 }}
             className="rounded-[1.5rem] border border-white/10 bg-white/[0.055] p-6 shadow-2xl shadow-black/20 backdrop-blur-xl sm:p-8"
           >
-            <span className="text-xs font-black uppercase tracking-[0.24em] text-mintGlass">
+            <span className="text-xs font-black uppercase tracking-[0.24em] text-accent">
               A little about my approach
             </span>
             <h2 className="mt-4 text-3xl font-black sm:text-5xl">
-              Thoughtful products, built from the <span className="text-mintGlass">inside out.</span>
+              Thoughtful products, built from the <span className="text-accent">inside out.</span>
             </h2>
             <p className="mt-6 text-base leading-8 text-white/70">
               I enjoy taking a product from its first rough idea to a reliable thing people can use.
@@ -28,7 +28,7 @@ function Home2() {
               refining the details that make software feel effortless.
             </p>
             <p className="mt-5 text-base leading-8 text-white/70">
-              My day-to-day toolkit includes <strong className="text-mintGlass">React, Next.js,
+              My day-to-day toolkit includes <strong className="text-accent">React, Next.js,
               Node.js, WordPress, React Native, and Figma</strong>. I care about performance,
               maintainability, and clean experiences that work just as well on a phone as they do
               on a large screen.
@@ -40,7 +40,7 @@ function Home2() {
                 href="https://www.youtube.com/@avihs010"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-bold text-mintGlass no-underline hover:text-white"
+                className="font-bold text-accent no-underline hover:text-white"
               >
                 Nyano Jhari
               </a>.
@@ -71,11 +71,11 @@ function Home2() {
                 {/* Glow that intensifies on hover */}
                 <div
                   aria-hidden
-                  className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-mintGlass/40 via-violetMist/30 to-amberSoft/30 opacity-50 blur-2xl transition duration-500 group-hover:opacity-90 group-hover:blur-3xl"
+                  className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-accent/40 via-brand/30 to-warn/30 opacity-50 blur-2xl transition duration-500 group-hover:opacity-90 group-hover:blur-3xl"
                 />
 
                 {/* Gradient frame */}
-                <div className="relative rounded-[1.75rem] bg-gradient-to-br from-mintGlass/70 via-white/10 to-violetMist/70 p-[2px] shadow-2xl shadow-black/40 transition duration-500 group-hover:from-mintGlass group-hover:to-violetMist">
+                <div className="relative rounded-[1.75rem] bg-gradient-to-br from-accent/70 via-white/10 to-brand/70 p-[2px] shadow-2xl shadow-black/40 transition duration-500 group-hover:from-accent group-hover:to-brand">
                   <div className="relative aspect-[3/4] overflow-hidden rounded-[1.65rem] bg-ink">
                     <Image
                       src={myImg}
@@ -96,8 +96,8 @@ function Home2() {
                         <span className="block text-xs text-white/60">Full-stack developer · Nepal</span>
                       </span>
                       <span className="relative flex h-2.5 w-2.5">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mintGlass opacity-60" />
-                        <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-mintGlass" />
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+                        <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
                       </span>
                     </figcaption>
                   </div>

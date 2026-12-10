@@ -26,18 +26,18 @@ function About() {
     <>
       <Particle />
       <main className="min-h-screen overflow-hidden px-4 py-28 text-white sm:px-6 lg:px-8">
-        <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_12%_10%,rgba(88,230,198,0.16),transparent_28%),radial-gradient(circle_at_88%_12%,rgba(199,112,240,0.18),transparent_28%),radial-gradient(circle_at_70%_52%,rgba(247,200,115,0.1),transparent_26%),linear-gradient(135deg,#080A12_0%,#111827_48%,#160B24_100%)]" />
+        <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_12%_10%,rgba(174,178,224,0.16),transparent_28%),radial-gradient(circle_at_88%_12%,rgba(122,126,163,0.18),transparent_28%),radial-gradient(circle_at_70%_52%,rgba(221,178,101,0.1),transparent_26%),linear-gradient(135deg,#0E1020_0%,#171A30_48%,#1D2040_100%)]" />
         <div className="mx-auto max-w-7xl">
           <section className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
             <motion.div
               {...fadeUp}
             >
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-xs font-black uppercase tracking-[0.24em] text-mintGlass backdrop-blur">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-xs font-black uppercase tracking-[0.24em] text-accent backdrop-blur">
                 {ABOUT_COPY.eyebrow}
               </span>
               <h1 className="mt-6 max-w-4xl text-5xl font-black leading-tight sm:text-7xl">
                 {ABOUT_COPY.titleLead}{" "}
-                <strong className="bg-gradient-to-r from-mintGlass via-white to-violetMist bg-clip-text text-transparent">
+                <strong className="bg-gradient-to-r from-accent via-white to-brand bg-clip-text text-transparent">
                   {ABOUT_COPY.titleAccent}
                 </strong>
               </h1>
@@ -47,13 +47,13 @@ function About() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
                   href="/project"
-                  className="inline-flex items-center gap-2 rounded-full bg-mintGlass px-5 py-3 font-black text-ink no-underline transition hover:-translate-y-1 hover:bg-white"
+                  className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 font-black text-ink no-underline transition hover:-translate-y-1 hover:bg-white"
                 >
                   {ABOUT_COPY.primaryCta} <BsArrowUpRight />
                 </a>
                 <a
                   href="/resume"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-5 py-3 font-bold text-white no-underline transition hover:border-mintGlass/45 hover:text-mintGlass"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-5 py-3 font-bold text-white no-underline transition hover:border-accent/45 hover:text-accent"
                 >
                   {ABOUT_COPY.secondaryCta} <BsArrowUpRight />
                 </a>
@@ -64,7 +64,7 @@ function About() {
               className="group relative mx-auto w-full max-w-lg"
             >
               <PartyPop />
-              <div className="absolute inset-6 rounded-[2rem] bg-mintGlass/10 blur-3xl" />
+              <div className="absolute inset-6 rounded-[2rem] bg-accent/10 blur-3xl" />
               <div className="relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-white/[0.055] p-6 shadow-2xl shadow-black/20 backdrop-blur-xl">
                 <img src={laptopImg.src} alt="about" className="mx-auto w-full max-w-sm transition duration-500 group-hover:scale-105" />
                 <div className="mt-6 grid grid-cols-2 gap-3">
@@ -74,7 +74,7 @@ function About() {
                       whileHover={{ y: -4 }}
                       className="rounded-2xl border border-white/10 bg-ink/45 p-4"
                     >
-                      <div className="text-lg font-black text-mintGlass">
+                      <div className="text-lg font-black text-accent">
                         {value}
                       </div>
                       <div className="mt-1 text-xs text-white/50">{label}</div>
@@ -99,7 +99,7 @@ function About() {
                 whileHover={{ y: -8 }}
                 className="rounded-[1.35rem] border border-white/10 bg-white/[0.055] p-5 shadow-2xl shadow-black/20 backdrop-blur-xl"
               >
-                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-mintGlass text-xl text-ink">
+                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-accent text-xl text-ink">
                   <Icon />
                 </div>
                 <h3 className="mt-5 text-xl font-black">{item.title}</h3>
@@ -117,7 +117,7 @@ function About() {
             >
               <h2 className="mb-5 text-3xl font-black sm:text-5xl">
                 {ABOUT_COPY.storyTitleLead}{" "}
-                <strong className="text-mintGlass">
+                <strong className="text-accent">
                   {ABOUT_COPY.storyTitleAccent}
                 </strong>
               </h2>
@@ -134,7 +134,7 @@ function About() {
 
           <h2 className="mb-8 mt-20 text-center text-3xl font-black sm:text-5xl">
             {ABOUT_COPY.skillTitleLead}{" "}
-            <strong className="text-mintGlass">
+            <strong className="text-accent">
               {ABOUT_COPY.skillTitleAccent}{" "}
             </strong>
           </h2>
@@ -142,7 +142,7 @@ function About() {
           <Techstack />
 
           <h2 className="mb-8 mt-8 text-center text-3xl font-black sm:text-5xl">
-            <strong className="text-mintGlass">
+            <strong className="text-accent">
               {ABOUT_COPY.toolsTitleLead}
             </strong>{" "}
             {ABOUT_COPY.toolsTitleRest}

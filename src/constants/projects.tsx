@@ -42,7 +42,7 @@ export const FEATURED_PROJECT = {
 
 export const PROJECT_ITEMS = [
   {
-    accent: "amber" as const,
+    accent: "warn" as const,
     imgPath: madminers,
     browser: true,
     status: "Live on Google Play",
@@ -63,7 +63,7 @@ export const PROJECT_ITEMS = [
     designLink: "#",
   },
   {
-    accent: "violet" as const,
+    accent: "brand" as const,
     imgPath: loanlodge,
     browser: true,
     status: "Client work · Live",
@@ -83,7 +83,7 @@ export const PROJECT_ITEMS = [
     designLink: "#",
   },
   {
-    accent: "mint" as const,
+    accent: "accent" as const,
     imgPath: theeran,
     browser: true,
     status: "Live",
@@ -103,7 +103,7 @@ export const PROJECT_ITEMS = [
     designLink: "#",
   },
   {
-    accent: "mint" as const,
+    accent: "accent" as const,
     imgPath: restro,
     browser: true,
     status: "Live",
@@ -126,7 +126,7 @@ export const PROJECT_ITEMS = [
 ];
 
 export const MUSIC_PROJECT = {
-  accent: "amber" as const,
+  accent: "warn" as const,
   videoLink: "https://www.youtube.com/embed/KwApRqUZDGc",
   title: "Nyano Jhari",
   description:

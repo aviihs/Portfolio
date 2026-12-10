@@ -13,8 +13,8 @@ type ResumeDownloadButtonProps = {
 function ResumeDownloadButton({ variant }: ResumeDownloadButtonProps) {
   const isPrimary = variant === "primary";
   const className = isPrimary
-    ? "inline-flex items-center gap-2 rounded-full bg-mintGlass px-6 py-3 font-black text-ink no-underline shadow-glow transition hover:-translate-y-1 hover:bg-white"
-    : "inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-6 py-3 font-bold text-white no-underline transition hover:border-mintGlass/45 hover:text-mintGlass";
+    ? "inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-black text-ink no-underline shadow-glow transition hover:-translate-y-1 hover:bg-white"
+    : "inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-6 py-3 font-bold text-white no-underline transition hover:border-accent/45 hover:text-accent";
 
   return (
     <a
@@ -32,7 +32,7 @@ function ResumeDownloadButton({ variant }: ResumeDownloadButtonProps) {
 function ResumeNew() {
   return (
     <main className="min-h-screen overflow-hidden px-4 py-28 text-white sm:px-6 lg:px-8">
-      <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_18%_12%,rgba(88,230,198,0.14),transparent_30%),radial-gradient(circle_at_84%_12%,rgba(199,112,240,0.16),transparent_30%),linear-gradient(135deg,#080A12_0%,#111827_48%,#160B24_100%)]" />
+      <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_18%_12%,rgba(174,178,224,0.14),transparent_30%),radial-gradient(circle_at_84%_12%,rgba(122,126,163,0.16),transparent_30%),linear-gradient(135deg,#0E1020_0%,#171A30_48%,#1D2040_100%)]" />
         <Particle />
       <motion.div
         {...viewportFadeUp}

@@ -10,7 +10,7 @@ export default function BlogNotFound() {
           <p className="mt-4 text-white/60">That article doesn&apos;t exist or has been moved.</p>
           <Link
             href="/blog"
-            className="mt-8 inline-block rounded-full border border-white/10 bg-white/[0.055] px-6 py-3 font-bold text-mintGlass no-underline hover:border-mintGlass/50"
+            className="mt-8 inline-block rounded-full border border-white/10 bg-white/[0.055] px-6 py-3 font-bold text-accent no-underline hover:border-accent/50"
           >
             ← Back to the blog
           </Link>

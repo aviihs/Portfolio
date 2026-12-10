@@ -23,18 +23,18 @@ function Home() {
         className="relative min-h-screen px-4 pt-28 text-white sm:px-6 lg:px-8"
         id="home"
       >
-        <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_18%_12%,rgba(88,230,198,0.16),transparent_30%),radial-gradient(circle_at_84%_12%,rgba(199,112,240,0.18),transparent_30%),linear-gradient(135deg,#080A12_0%,#111827_48%,#160B24_100%)]" />
+        <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_18%_12%,rgba(174,178,224,0.16),transparent_30%),radial-gradient(circle_at_84%_12%,rgba(122,126,163,0.18),transparent_30%),linear-gradient(135deg,#0E1020_0%,#171A30_48%,#1D2040_100%)]" />
         <Particle />
         <div className="mx-auto grid max-w-7xl items-center gap-12 py-16 lg:grid-cols-[1.1fr_0.9fr]">
           <motion.div {...fadeUp}>
-              <div className="inline-flex items-center gap-2 rounded-full border border-mintGlass/20 bg-mintGlass/10 px-4 py-2 text-xs font-black uppercase tracking-[0.2em] text-mintGlass">
-                <span className="h-2 w-2 rounded-full bg-mintGlass shadow-[0_0_14px_rgba(88,230,198,0.9)]" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-4 py-2 text-xs font-black uppercase tracking-[0.2em] text-accent">
+                <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_14px_rgba(174,178,224,0.9)]" />
                 Software engineer · Product builder
               </div>
 
               <h1 className="mt-7 max-w-4xl text-5xl font-black leading-[1.05] tracking-tight sm:text-7xl lg:text-8xl">
                 It&apos;s me{" "}
-                <strong className="bg-gradient-to-r from-mintGlass via-white to-violetMist bg-clip-text text-transparent">
+                <strong className="bg-gradient-to-r from-accent via-white to-brand bg-clip-text text-transparent">
                   SHIVA BHUSAL
                 </strong>
               </h1>
@@ -44,14 +44,14 @@ function Home() {
                 products.
               </p>
 
-              <div className="mt-8 text-xl font-bold text-mintGlass sm:text-2xl">
+              <div className="mt-8 text-xl font-bold text-accent sm:text-2xl">
                 <Type />
               </div>
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href="/project"
-                  className="inline-flex items-center justify-center rounded-full bg-mintGlass px-6 py-3 text-base font-black text-ink no-underline shadow-glow transition hover:-translate-y-1 hover:bg-white"
+                  className="inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 text-base font-black text-ink no-underline shadow-glow transition hover:-translate-y-1 hover:bg-white"
                 >
                   Explore my work <span className="ml-2">↗</span>
                 </Link>
@@ -59,20 +59,20 @@ function Home() {
                   href={UPWORK_PROFILE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.06] px-6 py-3 text-base font-bold text-white no-underline transition hover:-translate-y-1 hover:border-mintGlass/45 hover:text-mintGlass"
+                  className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.06] px-6 py-3 text-base font-bold text-white no-underline transition hover:-translate-y-1 hover:border-accent/45 hover:text-accent"
                 >
                   Start a conversation
                 </a>
               </div>
 
               <p className="mt-7 text-sm font-semibold text-white/40">
-                Kathmandu, Nepal <span className="mx-2 text-mintGlass/60">•</span> Web, mobile &amp; product engineering
+                Kathmandu, Nepal <span className="mx-2 text-accent/60">•</span> Web, mobile &amp; product engineering
               </p>
           </motion.div>
 
           <motion.div {...scaleIn} className="group relative">
             <PartyPop />
-            <div className="absolute inset-8 rounded-full bg-violetMist/20 blur-3xl" />
+            <div className="absolute inset-8 rounded-full bg-brand/20 blur-3xl" />
               <Image
                 src={homeLogo}
                 alt={`${SITE_AUTHOR} workspace illustration`}
@@ -101,7 +101,7 @@ function Home() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={label}
-                    className="grid h-12 w-12 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-xl text-white transition hover:-translate-y-1 hover:border-mintGlass/50 hover:text-mintGlass"
+                    className="grid h-12 w-12 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-xl text-white transition hover:-translate-y-1 hover:border-accent/50 hover:text-accent"
                   >
                     <Icon />
                   </a>

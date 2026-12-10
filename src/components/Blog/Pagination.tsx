@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BLOG_COPY } from "../../constants/blogs";
 
 const btn =
-  "min-w-32 rounded-full border border-white/10 bg-white/[0.055] px-5 py-3 text-center text-sm font-bold text-white no-underline transition hover:border-mintGlass/50 hover:bg-mintGlass/10";
+  "min-w-32 rounded-full border border-white/10 bg-white/[0.055] px-5 py-3 text-center text-sm font-bold text-white no-underline transition hover:border-accent/50 hover:bg-accent/10";
 
 /** `basePath` e.g. "/blog" or "/blog/category/seo"; page N lives at `${basePath}/page/N`. */
 export default function Pagination({

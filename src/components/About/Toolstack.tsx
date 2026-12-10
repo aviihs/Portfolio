@@ -13,7 +13,7 @@ function Toolstack() {
         const Icon = item.icon;
 
         return (
-        <div className={`${SKILL_CARD_CLASS} hover:border-violetMist/45`} key={item.label}>
+        <div className={`${SKILL_CARD_CLASS} hover:border-brand/45`} key={item.label}>
           {item.image ? (
             <img src={item.image} alt={item.alt} className={SKILL_IMAGE_CLASS} />
           ) : Icon ? (
@@ -22,7 +22,7 @@ function Toolstack() {
               className="text-4xl transition group-hover:scale-110"
             />
           ) : (
-            <div className="grid h-10 min-w-10 place-items-center rounded-xl bg-violetMist/15 px-2 text-xs font-black text-violet-200 transition group-hover:scale-110">
+            <div className="grid h-10 min-w-10 place-items-center rounded-xl bg-brand/15 px-2 text-xs font-black text-accent transition group-hover:scale-110">
               {item.iconText}
             </div>
           )}
