@@ -35,7 +35,7 @@ function Projects() {
             </span>
             <h1 className="mt-6 max-w-4xl text-5xl font-black leading-tight sm:text-7xl">
               {PROJECT_COPY.titleLead}{" "}
-              <strong className="bg-gradient-to-r from-accent via-white to-brand bg-clip-text text-transparent">
+              <strong className="bg-gradient-to-r from-accent via-brand to-pop bg-clip-text text-transparent">
                 {PROJECT_COPY.titleAccent}
               </strong>
             </h1>

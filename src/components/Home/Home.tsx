@@ -34,7 +34,7 @@ function Home() {
 
               <h1 className="mt-7 max-w-4xl text-5xl font-black leading-[1.05] tracking-tight sm:text-7xl lg:text-8xl">
                 It&apos;s me{" "}
-                <strong className="bg-gradient-to-r from-accent via-white to-brand bg-clip-text text-transparent">
+                <strong className="bg-gradient-to-r from-accent via-brand to-pop bg-clip-text text-transparent">
                   SHIVA BHUSAL
                 </strong>
               </h1>

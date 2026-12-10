@@ -5,12 +5,10 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
-import { CgGitFork } from "react-icons/cg";
-import { AiFillStar, AiOutlineClose } from "react-icons/ai";
+import { AiOutlineClose } from "react-icons/ai";
 import ThemeToggle from "./Layout/ThemeToggle";
 import {
   NAV_ITEMS,
-  PORTFOLIO_REPO_URL,
   SITE_AUTHOR,
   SOCIAL_LINKS,
 } from "../constants/site";
@@ -131,16 +129,6 @@ function NavBar() {
               </Link>
             );
           })}
-          <a
-            href={PORTFOLIO_REPO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-brand/40 bg-brand/15 px-4 py-2 text-sm font-bold text-white no-underline transition hover:bg-brand/25"
-            aria-label="Open Shiva Bhusal portfolio repository on GitHub"
-          >
-            <CgGitFork className="text-lg" />
-            <AiFillStar className="text-lg" />
-          </a>
           <ThemeToggle />
         </div>
 
@@ -236,7 +224,7 @@ function NavBar() {
                             <span
                               className={`grid h-10 w-10 place-items-center rounded-xl border text-lg transition-colors ${
                                 active
-                                  ? "border-transparent bg-gradient-to-br from-accent to-brand text-ink"
+                                  ? "border-transparent bg-gradient-to-br from-accent via-brand to-pop text-white"
                                   : "border-white/10 bg-white/[0.04] text-accent"
                               }`}
                             >
@@ -258,17 +246,6 @@ function NavBar() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.45, delay: 0.35, ease: "easeOut" }}
                   >
-                    <a
-                      href={PORTFOLIO_REPO_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={close}
-                      className="flex items-center justify-center gap-2 rounded-2xl border border-brand/40 bg-brand/15 py-3.5 text-sm font-bold text-white no-underline transition hover:bg-brand/25"
-                    >
-                      <CgGitFork className="text-lg" />
-                      <AiFillStar className="text-lg" />
-                      Star on GitHub
-                    </a>
                     <div className="flex justify-center gap-3">
                       {SOCIAL_LINKS.map(({ href, label, icon: Icon }) => (
                         <a
