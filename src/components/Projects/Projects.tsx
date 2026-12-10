@@ -163,7 +163,7 @@ function Projects() {
           </div>
         </motion.section>
 
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2">
           {PROJECT_ITEMS.map((project) => (
             <ProjectCard
               key={project.title}
