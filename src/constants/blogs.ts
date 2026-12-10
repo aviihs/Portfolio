@@ -1,5 +1,8 @@
 export const DEFAULT_AUTHOR_NAME = "Shiva Bhusal";
 
+/** WordPress admin login (author access). */
+export const CMS_LOGIN_URL = "https://cms.shiva69.com.np/wp-admin";
+
 export const BLOG_COPY = {
   journal: "Journal",
   title: "Ideas, stories &",
