@@ -12,7 +12,7 @@ import {
 } from "../../constants/project-card";
 
 type ProjectCardProps = {
-  accent?: "mint" | "violet" | "amber";
+  accent?: "accent" | "brand" | "warn";
   /** Screenshot of a website/app: shown inside a browser frame. */
   browser?: boolean;
   demoLink?: string;
@@ -37,7 +37,7 @@ const pill =
   "relative z-10 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold no-underline transition";
 
 function ProjectCards({
-  accent = "mint",
+  accent = "accent",
   browser = false,
   demoLink,
   description,
@@ -59,6 +59,10 @@ function ProjectCards({
   const imageSrc = typeof imgPath === "string" ? imgPath : imgPath?.src;
   const liveLink = url ?? demoLink;
   const hasLive = !!liveLink && liveLink !== "#";
+  // Status colours from the shared palette: live = success, client work = info.
+  const tone = status?.startsWith("Client")
+    ? { chip: "border-info/50 text-info-fg", dot: "bg-info-fg" }
+    : { chip: "border-success/50 text-success-fg", dot: "bg-success-fg" };
 
   return (
     <motion.article
@@ -67,7 +71,7 @@ function ProjectCards({
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.45, ease: "easeOut" }}
       whileHover={{ y: -10 }}
-      className="group relative flex h-full flex-col overflow-hidden rounded-[1.35rem] border border-white/10 bg-white/[0.055] text-white shadow-2xl shadow-black/20 backdrop-blur-xl transition-colors duration-300 hover:border-mintGlass/40 hover:shadow-glow"
+      className="group relative flex h-full flex-col overflow-hidden rounded-[1.35rem] border border-white/10 bg-white/[0.055] text-white shadow-2xl shadow-black/20 backdrop-blur-xl transition-colors duration-300 hover:border-accent/40 hover:shadow-glow"
     >
       <div
         className={`pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b ${PROJECT_CARD_ACCENT_STYLES[accent]} opacity-80`}
@@ -91,9 +95,9 @@ function ProjectCards({
           <div className="overflow-hidden rounded-xl border border-white/10 bg-ink shadow-xl shadow-black/40">
             <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.06] px-3 py-2">
               <span className="flex gap-1.5" aria-hidden="true">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-danger" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#C0952F]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-success" />
               </span>
               <span className="ml-2 min-w-0 flex-1 truncate rounded-md bg-black/30 px-3 py-1 text-center text-[0.68rem] text-white/50">
                 {urlLabel ?? title}
@@ -109,10 +113,10 @@ function ProjectCards({
               />
               <ShotOverlay />
               {status && (
-                <span className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-2 rounded-full border border-white/15 bg-ink/85 px-3 py-1 text-[0.68rem] font-black uppercase tracking-wider text-mintGlass backdrop-blur">
+                <span className={`absolute bottom-3 left-3 z-10 inline-flex items-center gap-2 rounded-full border bg-ink/85 px-3 py-1 text-[0.68rem] font-black uppercase tracking-wider backdrop-blur ${tone.chip}`}>
                   <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mintGlass opacity-60" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-mintGlass" />
+                    <span className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 ${tone.dot}`} />
+                    <span className={`relative inline-flex h-2 w-2 rounded-full ${tone.dot}`} />
                   </span>
                   {status}
                 </span>
@@ -143,7 +147,7 @@ function ProjectCards({
                 href={liveLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-white no-underline after:absolute after:inset-0 after:z-0 after:content-[''] hover:text-mintGlass"
+                className="inline-flex items-center gap-2 text-white no-underline after:absolute after:inset-0 after:z-0 after:content-[''] hover:text-accent"
               >
                 {title}
                 <BsArrowUpRight className="text-base opacity-60 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
@@ -173,7 +177,7 @@ function ProjectCards({
           <ul className="m-0 mt-4 list-none space-y-2 p-0">
             {highlights.map((item) => (
               <li key={item} className="flex gap-2.5 text-[0.82rem] leading-6 text-white/70">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-mintGlass" aria-hidden="true" />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
                 {item}
               </li>
             ))}
@@ -186,7 +190,7 @@ function ProjectCards({
               href={liveLink}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${pill} bg-mintGlass font-black text-ink hover:bg-white`}
+              className={`${pill} bg-accent font-black text-ink hover:bg-white`}
             >
               <CgWebsite /> {urlLabel ? "Visit site" : PROJECT_CARD_COPY.demo}
             </a>
@@ -196,7 +200,7 @@ function ProjectCards({
               href={playLink}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${pill} border border-white/10 bg-white/[0.06] text-white hover:border-mintGlass/45 hover:text-mintGlass`}
+              className={`${pill} border border-white/10 bg-white/[0.06] text-white hover:border-accent/45 hover:text-accent`}
             >
               <FaGooglePlay /> Google Play
             </a>
@@ -206,7 +210,7 @@ function ProjectCards({
               href={ghLink}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${pill} border border-white/10 bg-white/[0.06] text-white hover:border-mintGlass/45 hover:text-mintGlass`}
+              className={`${pill} border border-white/10 bg-white/[0.06] text-white hover:border-accent/45 hover:text-accent`}
             >
               <BsGithub />
               {isBlog ? PROJECT_CARD_COPY.blog : PROJECT_CARD_COPY.github}
@@ -217,7 +221,7 @@ function ProjectCards({
               href={designLink}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${pill} border border-violetMist/30 bg-violetMist/10 text-violet-100 hover:border-violetMist/60 hover:bg-violetMist/20`}
+              className={`${pill} border border-brand/30 bg-brand/10 text-accent hover:border-brand/60 hover:bg-brand/20`}
             >
               Figma ↗
             </a>

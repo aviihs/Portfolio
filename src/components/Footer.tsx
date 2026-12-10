@@ -13,7 +13,7 @@ function Footer() {
               href="https://www.instagram.com/av_ihs__"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-mintGlass no-underline"
+              className="text-accent no-underline"
             >
               {SITE_AUTHOR}.
             </a>
@@ -31,7 +31,7 @@ function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-white transition hover:border-mintGlass/50 hover:text-mintGlass"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-white transition hover:border-accent/50 hover:text-accent"
                 >
                   <Icon />
                 </a>

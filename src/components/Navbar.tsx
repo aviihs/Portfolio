@@ -121,7 +121,7 @@ function NavBar() {
                 aria-current={active ? "page" : undefined}
                 className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold no-underline transition ${
                   active
-                    ? "bg-mintGlass text-ink"
+                    ? "bg-accent text-ink"
                     : "text-white/75 hover:bg-white/[0.07] hover:text-white"
                 }`}
               >
@@ -134,7 +134,7 @@ function NavBar() {
             href={PORTFOLIO_REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-violetMist/40 bg-violetMist/15 px-4 py-2 text-sm font-bold text-white no-underline transition hover:bg-violetMist/25"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-brand/40 bg-brand/15 px-4 py-2 text-sm font-bold text-white no-underline transition hover:bg-brand/25"
             aria-label="Open Shiva Bhusal portfolio repository on GitHub"
           >
             <CgGitFork className="text-lg" />
@@ -176,7 +176,7 @@ function NavBar() {
                   role="dialog"
                   aria-modal="true"
                   aria-label="Main menu"
-                  className="absolute inset-y-0 right-0 flex w-[84%] max-w-sm flex-col border-l border-white/10 bg-[#0b0e1a] shadow-2xl shadow-black/50"
+                  className="absolute inset-y-0 right-0 flex w-[84%] max-w-sm flex-col border-l border-white/10 bg-[#0E1020] shadow-2xl shadow-black/50"
                   initial={{ x: "100%" }}
                   animate={{ x: 0 }}
                   exit={{ x: "100%" }}
@@ -231,8 +231,8 @@ function NavBar() {
                             <span
                               className={`grid h-10 w-10 place-items-center rounded-xl border text-lg transition-colors ${
                                 active
-                                  ? "border-transparent bg-gradient-to-br from-mintGlass to-violetMist text-ink"
-                                  : "border-white/10 bg-white/[0.04] text-mintGlass"
+                                  ? "border-transparent bg-gradient-to-br from-accent to-brand text-ink"
+                                  : "border-white/10 bg-white/[0.04] text-accent"
                               }`}
                             >
                               <Icon />
@@ -258,7 +258,7 @@ function NavBar() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={close}
-                      className="flex items-center justify-center gap-2 rounded-2xl border border-violetMist/40 bg-violetMist/15 py-3.5 text-sm font-bold text-white no-underline transition hover:bg-violetMist/25"
+                      className="flex items-center justify-center gap-2 rounded-2xl border border-brand/40 bg-brand/15 py-3.5 text-sm font-bold text-white no-underline transition hover:bg-brand/25"
                     >
                       <CgGitFork className="text-lg" />
                       <AiFillStar className="text-lg" />
@@ -272,7 +272,7 @@ function NavBar() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={label}
-                          className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-lg text-white/75 transition hover:border-mintGlass/45 hover:text-mintGlass"
+                          className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-lg text-white/75 transition hover:border-accent/45 hover:text-accent"
                         >
                           <Icon />
                         </a>

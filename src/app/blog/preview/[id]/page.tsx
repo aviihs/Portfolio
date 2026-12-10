@@ -34,9 +34,9 @@ export default async function PreviewPage({ params }: { params: { id: string } }
   return (
     <PostArticle
       banner={
-        <div className="mb-6 flex items-center justify-between gap-4 rounded-2xl border border-amberSoft/40 bg-amberSoft/10 px-4 py-3 text-sm text-amberSoft">
+        <div className="mb-6 flex items-center justify-between gap-4 rounded-2xl border border-warn/40 bg-warn/10 px-4 py-3 text-sm text-warn">
           <span>Preview mode — this draft is not public.</span>
-          <Link href="/api/preview/disable" prefetch={false} className="font-bold text-amberSoft underline">
+          <Link href="/api/preview/disable" prefetch={false} className="font-bold text-warn underline">
             Exit preview
           </Link>
         </div>

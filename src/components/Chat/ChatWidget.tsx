@@ -83,7 +83,7 @@ function ChatWidget() {
               <motion.span
                 key={ring}
                 aria-hidden
-                className="pointer-events-none absolute inset-0 rounded-full bg-mintGlass"
+                className="pointer-events-none absolute inset-0 rounded-full bg-accent"
                 initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: [0.9, 2.1], opacity: [0, 0.26, 0] }}
                 transition={{
@@ -107,7 +107,7 @@ function ChatWidget() {
           transition={{ type: "spring", stiffness: 220, damping: 24, mass: 0.9 }}
           whileHover={{ scale: 1.06 }}
           whileTap={{ scale: 0.94 }}
-          className="relative grid h-14 w-14 place-items-center rounded-full bg-mintGlass text-ink shadow-glow hover:bg-white"
+          className="relative grid h-14 w-14 place-items-center rounded-full bg-accent text-ink shadow-glow hover:bg-white"
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.span

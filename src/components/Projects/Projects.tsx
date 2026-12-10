@@ -21,7 +21,7 @@ import {
 function Projects() {
   return (
     <main className="min-h-screen overflow-hidden px-4 py-28 text-white sm:px-6 lg:px-8">
-      <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_12%_10%,rgba(88,230,198,0.16),transparent_28%),radial-gradient(circle_at_92%_6%,rgba(247,200,115,0.12),transparent_24%),radial-gradient(circle_at_76%_36%,rgba(199,112,240,0.16),transparent_28%),linear-gradient(135deg,#080A12_0%,#111827_48%,#160B24_100%)]" />
+      <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_12%_10%,rgba(174,178,224,0.16),transparent_28%),radial-gradient(circle_at_92%_6%,rgba(221,178,101,0.12),transparent_24%),radial-gradient(circle_at_76%_36%,rgba(122,126,163,0.16),transparent_28%),linear-gradient(135deg,#0E1020_0%,#171A30_48%,#1D2040_100%)]" />
       <Particle />
       <div className="mx-auto max-w-7xl">
         <motion.section
@@ -29,13 +29,13 @@ function Projects() {
           className="mb-14 grid items-end gap-8 lg:grid-cols-[1.1fr_0.9fr]"
         >
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-xs font-black uppercase tracking-[0.24em] text-amberSoft backdrop-blur">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-xs font-black uppercase tracking-[0.24em] text-warn backdrop-blur">
               <BsStars />
               {PROJECT_COPY.eyebrow}
             </span>
             <h1 className="mt-6 max-w-4xl text-5xl font-black leading-tight sm:text-7xl">
               {PROJECT_COPY.titleLead}{" "}
-              <strong className="bg-gradient-to-r from-mintGlass via-white to-violetMist bg-clip-text text-transparent">
+              <strong className="bg-gradient-to-r from-accent via-white to-brand bg-clip-text text-transparent">
                 {PROJECT_COPY.titleAccent}
               </strong>
             </h1>
@@ -51,7 +51,7 @@ function Projects() {
                 whileHover={{ x: 6 }}
                 className="rounded-[1.1rem] border border-white/10 bg-white/[0.055] p-4 backdrop-blur-xl"
               >
-                <div className="text-2xl font-black text-mintGlass">
+                <div className="text-2xl font-black text-accent">
                   {value}
                 </div>
                 <div className="mt-1 text-sm text-white/55">{label}</div>
@@ -73,12 +73,12 @@ function Projects() {
               className="group relative block self-center no-underline"
             >
               <PartyPop />
-              <div className="overflow-hidden rounded-[1.2rem] border border-white/10 bg-ink shadow-2xl shadow-black/40 transition duration-500 group-hover:-translate-y-1 group-hover:border-mintGlass/40 group-hover:shadow-glow">
+              <div className="overflow-hidden rounded-[1.2rem] border border-white/10 bg-ink shadow-2xl shadow-black/40 transition duration-500 group-hover:-translate-y-1 group-hover:border-accent/40 group-hover:shadow-glow">
                 <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.06] px-4 py-2.5">
                   <span className="flex gap-1.5" aria-hidden="true">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-danger" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#C0952F]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-success" />
                   </span>
                   <span className="ml-2 min-w-0 flex-1 truncate rounded-md bg-black/30 px-3 py-1 text-center text-xs text-white/50">
                     {FEATURED_PROJECT.urlLabel}
@@ -98,7 +98,7 @@ function Projects() {
               </div>
             </a>
             <div className="flex flex-col justify-center">
-              <span className="mb-4 w-fit rounded-full bg-mintGlass px-4 py-2 text-xs font-black uppercase tracking-[0.2em] text-ink">
+              <span className="mb-4 w-fit rounded-full bg-accent px-4 py-2 text-xs font-black uppercase tracking-[0.2em] text-ink">
                 {PROJECT_COPY.featuredLabel}
               </span>
               <span className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-white/45">
@@ -116,7 +116,7 @@ function Projects() {
               <ul className="m-0 mt-5 list-none space-y-2 p-0">
                 {FEATURED_PROJECT.highlights.map((item) => (
                   <li key={item} className="flex gap-3 text-sm leading-6 text-white/75">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-mintGlass" aria-hidden="true" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
                     {item}
                   </li>
                 ))}
@@ -136,7 +136,7 @@ function Projects() {
                   href={FEATURED_PROJECT.demoLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-mintGlass px-5 py-3 font-black text-ink no-underline transition hover:-translate-y-1 hover:bg-white"
+                  className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 font-black text-ink no-underline transition hover:-translate-y-1 hover:bg-white"
                 >
                   {PROJECT_COPY.viewLive} <BsArrowUpRight />
                 </a>
@@ -144,7 +144,7 @@ function Projects() {
                   href={FEATURED_PROJECT.playLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-5 py-3 font-bold text-white no-underline transition hover:border-mintGlass/45 hover:text-mintGlass"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-5 py-3 font-bold text-white no-underline transition hover:border-accent/45 hover:text-accent"
                 >
                   <FaGooglePlay /> Google Play
                 </a>
@@ -153,7 +153,7 @@ function Projects() {
                     href={FEATURED_PROJECT.designLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-violetMist/30 bg-violetMist/10 px-5 py-3 font-bold text-violet-100 no-underline transition hover:border-violetMist/60 hover:bg-violetMist/20"
+                    className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-5 py-3 font-bold text-accent no-underline transition hover:border-brand/60 hover:bg-brand/20"
                   >
                     {PROJECT_COPY.designFile} <BsArrowUpRight />
                   </a>
@@ -180,7 +180,7 @@ function Projects() {
           >
             <h2 className="text-4xl font-black sm:text-6xl">
               {PROJECT_COPY.musicTitleLead}{" "}
-              <strong className="inline-flex items-center gap-3 text-amberSoft">
+              <strong className="inline-flex items-center gap-3 text-warn">
                 {PROJECT_COPY.musicTitleAccent} <FaMusic className="text-3xl" />
               </strong>
             </h2>

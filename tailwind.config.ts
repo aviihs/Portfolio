@@ -8,13 +8,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#080A12",
-        violetMist: "#C770F0",
-        mintGlass: "#58E6C6",
-        amberSoft: "#F7C873",
+        // Brand: Taskify slate/indigo palette, adapted for a dark UI.
+        ink: "#0E1020",
+        brand: { DEFAULT: "#7A7EA3", deep: "#585C83", dark: "#3E425F" },
+        accent: "#AEB2E0",
+        warn: "#DDB265",
+        // Status colours (fg = readable on dark surfaces).
+        success: { DEFAULT: "#3B8A5A", fg: "#7CCB9B" },
+        info: { DEFAULT: "#3F74AD", fg: "#8DB6E3" },
+        danger: { DEFAULT: "#C2483E", fg: "#EE8D85" },
       },
       boxShadow: {
-        glow: "0 24px 80px rgba(199, 112, 240, 0.18)",
+        glow: "0 24px 80px rgba(122, 126, 163, 0.22)",
       },
       animation: {
         "fade-up": "fadeUp 0.7s ease both",
@@ -85,7 +90,7 @@ const config: Config = {
           marginBottom: "1.35rem",
         },
         ".blog-content a": {
-          color: "#58E6C6",
+          color: "#AEB2E0",
           textDecoration: "none",
         },
         ".blog-content img": {
@@ -95,8 +100,8 @@ const config: Config = {
           margin: "1.75rem 0",
         },
         ".blog-content blockquote": {
-          borderLeft: "3px solid #C770F0",
-          background: "rgba(199,112,240,0.08)",
+          borderLeft: "3px solid #7A7EA3",
+          background: "rgba(122,126,163,0.12)",
           borderRadius: "0 0.85rem 0.85rem 0",
           margin: "2rem 0",
           padding: "1rem 1.25rem",
@@ -104,7 +109,7 @@ const config: Config = {
         ".blog-content pre": {
           overflowX: "auto",
           borderRadius: "1rem",
-          background: "#070912",
+          background: "#0A0C18",
           padding: "1.1rem",
         },
         ".blog-content > *:first-child": { marginTop: "0" },
@@ -144,7 +149,7 @@ const config: Config = {
           background: "rgba(255,255,255,0.08)",
           borderRadius: "0.4rem",
           padding: "0.15rem 0.4rem",
-          color: "#F7C873",
+          color: "#DDB265",
         },
         ".blog-content pre code": { background: "none", padding: "0" },
         ".blog-content pre.shiki": { margin: "1.75rem 0", fontSize: "0.9rem", lineHeight: "1.7" },

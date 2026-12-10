@@ -38,7 +38,7 @@ export default function PostArticle(p: PostArticleProps) {
       <article className="animate-fade-up">
         <Link
           href="/blog"
-          className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-sm font-bold text-white/75 no-underline backdrop-blur transition hover:border-mintGlass/45 hover:text-mintGlass"
+          className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-sm font-bold text-white/75 no-underline backdrop-blur transition hover:border-accent/45 hover:text-accent"
         >
           <span>←</span>
           <span>Back to journal</span>
@@ -51,7 +51,7 @@ export default function PostArticle(p: PostArticleProps) {
                 <Link
                   key={c.slug}
                   href={`/blog/category/${c.slug}`}
-                  className="rounded-full border border-mintGlass/30 bg-mintGlass/10 px-4 py-2 text-xs font-black uppercase tracking-[0.22em] text-mintGlass no-underline"
+                  className="rounded-full border border-accent/30 bg-accent/10 px-4 py-2 text-xs font-black uppercase tracking-[0.22em] text-accent no-underline"
                 >
                   {c.name}
                 </Link>
@@ -75,7 +75,7 @@ export default function PostArticle(p: PostArticleProps) {
                 className="h-12 w-12 rounded-full object-cover ring-1 ring-white/15"
               />
             ) : (
-              <div className="grid h-12 w-12 place-items-center rounded-full bg-violetMist text-sm font-black">
+              <div className="grid h-12 w-12 place-items-center rounded-full bg-brand text-sm font-black">
                 {name.charAt(0).toUpperCase()}
               </div>
             )}
@@ -128,7 +128,7 @@ export default function PostArticle(p: PostArticleProps) {
               <Link
                 key={t.slug}
                 href={`/blog/tag/${t.slug}`}
-                className="rounded-full bg-violetMist/10 px-3 py-1.5 text-sm font-bold text-violet-200 no-underline"
+                className="rounded-full bg-brand/10 px-3 py-1.5 text-sm font-bold text-accent no-underline"
               >
                 #{t.name}
               </Link>

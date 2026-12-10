@@ -76,7 +76,7 @@ function ChatConversation({ language }: { language: Language }) {
           <ChatMessageItem key={message.id} message={message} />
         ))}
         {isSending ? <TypingIndicator /> : null}
-        {error ? <p className="m-0 text-xs text-amberSoft">{error}</p> : null}
+        {error ? <p className="m-0 text-xs text-warn">{error}</p> : null}
       </div>
 
       {showSuggestions ? (
@@ -86,7 +86,7 @@ function ChatConversation({ language }: { language: Language }) {
               key={suggestion.label}
               type="button"
               onClick={() => submit(suggestion.label, suggestion.query)}
-              className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-white/70 transition hover:border-mintGlass/40 hover:text-white"
+              className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-white/70 transition hover:border-accent/40 hover:text-white"
             >
               {suggestion.label}
             </button>
@@ -113,13 +113,13 @@ function ChatConversation({ language }: { language: Language }) {
           }}
           rows={1}
           placeholder={CHATBOT.placeholder[language]}
-          className="max-h-28 flex-1 resize-none rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2 text-sm text-white placeholder:text-white/35 focus:border-mintGlass/40 focus:outline-none"
+          className="max-h-28 flex-1 resize-none rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2 text-sm text-white placeholder:text-white/35 focus:border-accent/40 focus:outline-none"
         />
         <button
           type="submit"
           disabled={isSending || !draft.trim()}
           aria-label="Send message"
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-mintGlass text-ink transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-accent text-ink transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
         >
           <BsSend className="text-sm" />
         </button>

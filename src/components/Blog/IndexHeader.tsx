@@ -13,13 +13,13 @@ export default function IndexHeader({
 }) {
   return (
     <>
-      <span className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-bold uppercase tracking-[0.28em] text-mintGlass shadow-glow backdrop-blur">
+      <span className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-bold uppercase tracking-[0.28em] text-accent shadow-glow backdrop-blur">
         {eyebrow}
       </span>
       <h1 className="mt-6 text-4xl font-black leading-tight text-white sm:text-6xl lg:text-7xl">
         {title}{" "}
         {accent && (
-          <span className="bg-gradient-to-r from-mintGlass via-white to-violetMist bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-accent via-white to-brand bg-clip-text text-transparent">
             {accent}
           </span>
         )}

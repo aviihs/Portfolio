@@ -11,20 +11,20 @@ function AboutCard() {
     <div className="rounded-[1.35rem] border border-white/10 bg-white/[0.055] p-6 text-white shadow-2xl shadow-black/20 backdrop-blur-xl">
       <blockquote className="m-0">
           <p className="text-justify leading-8 text-white/70">
-            Hi everyone! I’m <span className="text-mintGlass">Shiva Bhusal</span> from{" "}
-            <span className="text-mintGlass">Kathmandu, Nepal</span>.
+            Hi everyone! I’m <span className="text-accent">Shiva Bhusal</span> from{" "}
+            <span className="text-accent">Kathmandu, Nepal</span>.
             <br />
             I’m a{" "}
-            <span className="text-mintGlass">
+            <span className="text-accent">
               Web & Mobile Designer, Developer
             </span>{" "}
             with expertise in{" "}
-            <span className="text-mintGlass">MERN Stack, React Native, PHP, SQL</span>,
-            and <span className="text-mintGlass">Figma</span>.
+            <span className="text-accent">MERN Stack, React Native, PHP, SQL</span>,
+            and <span className="text-accent">Figma</span>.
             <br />I am currently pursuing my{" "}
-            <span className="text-mintGlass">
+            <span className="text-accent">
               BSc. CSIT (Computer Science & IT)
-            </span> at <span className="text-mintGlass">Patan Multiple Campus</span>.
+            </span> at <span className="text-accent">Patan Multiple Campus</span>.
             <br />
             <br />
             Outside of coding, I love engaging in activities that keep me
@@ -42,7 +42,7 @@ function AboutCard() {
             ))}
           </ul>
 
-          <p className="mt-6 text-violet-200">
+          <p className="mt-6 text-accent">
             {ABOUT_COPY.quote}
           </p>
           <footer className="text-sm text-white/45">{SITE_AUTHOR}</footer>

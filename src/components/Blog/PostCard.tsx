@@ -23,7 +23,7 @@ export default function PostCard({
     <article className="group animate-fade-up">
       <Link
         href={`/blog/${post.slug}`}
-        className={`block h-full overflow-hidden rounded-[1.35rem] border border-white/10 bg-white/[0.055] text-white no-underline shadow-2xl shadow-black/20 backdrop-blur-xl transition duration-300 hover:-translate-y-2 hover:border-mintGlass/45 hover:bg-white/[0.075] hover:shadow-glow ${
+        className={`block h-full overflow-hidden rounded-[1.35rem] border border-white/10 bg-white/[0.055] text-white no-underline shadow-2xl shadow-black/20 backdrop-blur-xl transition duration-300 hover:-translate-y-2 hover:border-accent/45 hover:bg-white/[0.075] hover:shadow-glow ${
           large ? "md:grid md:grid-cols-2" : ""
         }`}
       >
@@ -38,7 +38,7 @@ export default function PostCard({
               className="object-cover transition duration-700 group-hover:scale-105"
             />
           ) : (
-            <div className="grid h-full place-items-center bg-gradient-to-br from-white/10 to-violetMist/10 text-sm text-white/40">
+            <div className="grid h-full place-items-center bg-gradient-to-br from-white/10 to-brand/10 text-sm text-white/40">
               {BLOG_COPY.noImage}
             </div>
           )}
@@ -51,7 +51,7 @@ export default function PostCard({
             </span>
           )}
           {post.isSticky && (
-            <span className="absolute right-4 top-4 rounded-full bg-mintGlass px-3 py-1.5 text-xs font-black uppercase tracking-wider text-ink">
+            <span className="absolute right-4 top-4 rounded-full bg-accent px-3 py-1.5 text-xs font-black uppercase tracking-wider text-ink">
               {BLOG_COPY.featured}
             </span>
           )}
@@ -71,7 +71,7 @@ export default function PostCard({
           </h2>
           <p className="mt-3 line-clamp-4 flex-1 text-sm leading-7 text-white/60">{summary}</p>
 
-          <div className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-mintGlass">
+          <div className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-accent">
             <span>{BLOG_COPY.readArticle}</span>
             <span className="transition duration-300 group-hover:translate-x-1">→</span>
           </div>
