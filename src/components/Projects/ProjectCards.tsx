@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
+import Image, { type StaticImageData } from "next/image";
 import { motion } from "framer-motion";
 import { CgWebsite } from "react-icons/cg";
-import { BsGithub } from "react-icons/bs";
+import { BsArrowUpRight, BsGithub } from "react-icons/bs";
+import { FaGooglePlay } from "react-icons/fa";
 import {
   PROJECT_CARD_ACCENT_STYLES,
   PROJECT_CARD_COPY,
@@ -9,30 +11,50 @@ import {
 
 type ProjectCardProps = {
   accent?: "mint" | "violet" | "amber";
+  /** Screenshot of a website/app: shown inside a browser frame. */
+  browser?: boolean;
   demoLink?: string;
   description: ReactNode;
   designLink?: string;
   ghLink?: string;
-  imgPath?: { src: string } | string;
+  highlights?: string[];
+  imgPath?: StaticImageData | { src: string } | string;
   isBlog?: boolean;
+  playLink?: string;
+  status?: string;
   tags?: string[];
   title: string;
+  /** Primary link: makes the whole card clickable. */
+  url?: string;
+  urlLabel?: string;
   videoLink?: string;
 };
 
+const pill =
+  "relative z-10 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold no-underline transition";
+
 function ProjectCards({
   accent = "mint",
+  browser = false,
   demoLink,
   description,
   designLink,
   ghLink,
+  highlights,
   imgPath,
   isBlog,
+  playLink,
+  status,
   tags,
   title,
+  url,
+  urlLabel,
   videoLink,
 }: ProjectCardProps) {
+  const isStatic = typeof imgPath === "object" && imgPath !== null && "width" in imgPath;
   const imageSrc = typeof imgPath === "string" ? imgPath : imgPath?.src;
+  const liveLink = url ?? demoLink;
+  const hasLive = !!liveLink && liveLink !== "#";
 
   return (
     <motion.article
@@ -40,12 +62,13 @@ function ProjectCards({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.45, ease: "easeOut" }}
-      whileHover={{ y: -10, scale: 1.01 }}
-      className="group relative flex h-full flex-col overflow-hidden rounded-[1.35rem] border border-white/10 bg-white/[0.055] text-white shadow-2xl shadow-black/20 backdrop-blur-xl transition-colors duration-300 hover:border-white/20"
+      whileHover={{ y: -10 }}
+      className="group relative flex h-full flex-col overflow-hidden rounded-[1.35rem] border border-white/10 bg-white/[0.055] text-white shadow-2xl shadow-black/20 backdrop-blur-xl transition-colors duration-300 hover:border-mintGlass/40 hover:shadow-glow"
     >
       <div
         className={`pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b ${PROJECT_CARD_ACCENT_STYLES[accent]} opacity-80`}
       />
+
       {videoLink ? (
         <div className="relative aspect-video bg-black">
           <iframe
@@ -58,8 +81,43 @@ function ProjectCards({
             className="h-full w-full"
           />
         </div>
+      ) : browser && isStatic ? (
+        <div className="relative px-4 pt-4">
+          <div className="overflow-hidden rounded-xl border border-white/10 bg-ink shadow-xl shadow-black/40">
+            <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.06] px-3 py-2">
+              <span className="flex gap-1.5" aria-hidden="true">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+              </span>
+              <span className="ml-2 min-w-0 flex-1 truncate rounded-md bg-black/30 px-3 py-1 text-center text-[0.68rem] text-white/50">
+                {urlLabel ?? title}
+              </span>
+            </div>
+            <div className="relative aspect-[8/5] overflow-hidden">
+              <Image
+                src={imgPath as StaticImageData}
+                alt={`${title} website preview`}
+                fill
+                sizes="(min-width: 1280px) 400px, (min-width: 768px) 45vw, 90vw"
+                className="object-cover object-top transition duration-[900ms] ease-out group-hover:scale-[1.06]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-0" />
+              {status && (
+                <span className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-2 rounded-full border border-white/15 bg-ink/85 px-3 py-1 text-[0.68rem] font-black uppercase tracking-wider text-mintGlass backdrop-blur">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mintGlass opacity-60" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-mintGlass" />
+                  </span>
+                  {status}
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
       ) : (
         <div className="relative h-56 overflow-hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={imageSrc}
             alt={`${title} preview`}
@@ -72,8 +130,20 @@ function ProjectCards({
       )}
 
       <div className="relative flex flex-1 flex-col p-5">
-        <h3 className="mb-4 text-xl font-black leading-snug">
-          {title}
+        <h3 className="mb-3 text-xl font-black leading-snug">
+          {hasLive ? (
+            <a
+              href={liveLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-white no-underline after:absolute after:inset-0 after:z-0 after:content-[''] hover:text-mintGlass"
+            >
+              {title}
+              <BsArrowUpRight className="text-base opacity-60 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
+            </a>
+          ) : (
+            title
+          )}
         </h3>
 
         {tags && tags.length > 0 && (
@@ -89,39 +159,57 @@ function ProjectCards({
           </div>
         )}
 
-        <div className="flex-1 text-justify text-sm leading-7 text-white/65">
-          {description}
-        </div>
+        <div className="text-sm leading-7 text-white/65">{description}</div>
 
-        <div className="mt-6 flex flex-wrap gap-3">
-          {ghLink && ghLink !== "#" && (
-          <a
-            href={ghLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-sm font-bold text-white no-underline transition hover:border-mintGlass/45 hover:text-mintGlass"
-          >
-            <BsGithub />
-            {isBlog ? PROJECT_CARD_COPY.blog : PROJECT_CARD_COPY.github}
-          </a>
+        {highlights && highlights.length > 0 && (
+          <ul className="m-0 mt-4 list-none space-y-2 p-0">
+            {highlights.map((item) => (
+              <li key={item} className="flex gap-2.5 text-[0.82rem] leading-6 text-white/70">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-mintGlass" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="mt-auto flex flex-wrap gap-3 pt-6">
+          {!isBlog && hasLive && (
+            <a
+              href={liveLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${pill} bg-mintGlass font-black text-ink hover:bg-white`}
+            >
+              <CgWebsite /> {urlLabel ? "Visit site" : PROJECT_CARD_COPY.demo}
+            </a>
           )}
-
-          {!isBlog && demoLink && demoLink !== "#" && (
-          <a
-            href={demoLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-mintGlass px-4 py-2 text-sm font-black text-ink no-underline transition hover:bg-white"
-          >
-            <CgWebsite /> {PROJECT_CARD_COPY.demo}
-          </a>
+          {playLink && (
+            <a
+              href={playLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${pill} border border-white/10 bg-white/[0.06] text-white hover:border-mintGlass/45 hover:text-mintGlass`}
+            >
+              <FaGooglePlay /> Google Play
+            </a>
+          )}
+          {ghLink && ghLink !== "#" && (
+            <a
+              href={ghLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${pill} border border-white/10 bg-white/[0.06] text-white hover:border-mintGlass/45 hover:text-mintGlass`}
+            >
+              <BsGithub />
+              {isBlog ? PROJECT_CARD_COPY.blog : PROJECT_CARD_COPY.github}
+            </a>
           )}
           {!isBlog && designLink && designLink !== "#" && (
             <a
               href={designLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-violetMist/30 bg-violetMist/10 px-4 py-2 text-sm font-bold text-violet-100 no-underline transition hover:border-violetMist/60 hover:bg-violetMist/20"
+              className={`${pill} border border-violetMist/30 bg-violetMist/10 text-violet-100 hover:border-violetMist/60 hover:bg-violetMist/20`}
             >
               Figma ↗
             </a>

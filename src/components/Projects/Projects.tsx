@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import ProjectCard from "./ProjectCards";
 import Particle from "../Particle";
-import { FaMusic } from "react-icons/fa";
+import { FaGooglePlay, FaMusic } from "react-icons/fa";
 import { BsArrowUpRight, BsStars } from "react-icons/bs";
 import { fadeUp, viewportFadeUp } from "../../constants/animations";
 import {
@@ -63,18 +63,42 @@ function Projects() {
           className="mb-6 rounded-[1.6rem] border border-white/10 bg-white/[0.055] p-5 shadow-2xl shadow-black/20 backdrop-blur-xl sm:p-6"
         >
           <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
-            <div className="relative overflow-hidden rounded-[1.2rem]">
-              <Image
-                src={FEATURED_PROJECT.image}
-                alt={FEATURED_PROJECT.imageAlt}
-                className="h-full min-h-72 w-full object-cover"
-                sizes="(min-width: 1024px) 50vw, 100vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
-            </div>
+            <a
+              href={FEATURED_PROJECT.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${FEATURED_PROJECT.title}`}
+              className="group block self-center no-underline"
+            >
+              <div className="overflow-hidden rounded-[1.2rem] border border-white/10 bg-ink shadow-2xl shadow-black/40 transition duration-500 group-hover:-translate-y-1 group-hover:border-mintGlass/40 group-hover:shadow-glow">
+                <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.06] px-4 py-2.5">
+                  <span className="flex gap-1.5" aria-hidden="true">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+                  </span>
+                  <span className="ml-2 min-w-0 flex-1 truncate rounded-md bg-black/30 px-3 py-1 text-center text-xs text-white/50">
+                    {FEATURED_PROJECT.urlLabel}
+                  </span>
+                </div>
+                <div className="relative aspect-[8/5] overflow-hidden">
+                  <Image
+                    src={FEATURED_PROJECT.image}
+                    alt={FEATURED_PROJECT.imageAlt}
+                    fill
+                    priority
+                    className="object-cover object-top transition duration-[900ms] ease-out group-hover:scale-[1.05]"
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                  />
+                </div>
+              </div>
+            </a>
             <div className="flex flex-col justify-center">
               <span className="mb-4 w-fit rounded-full bg-mintGlass px-4 py-2 text-xs font-black uppercase tracking-[0.2em] text-ink">
                 {PROJECT_COPY.featuredLabel}
+              </span>
+              <span className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-white/45">
+                {FEATURED_PROJECT.eyebrow}
               </span>
               <h2 className="text-3xl font-black sm:text-5xl">
                 {FEATURED_PROJECT.title}
@@ -82,6 +106,14 @@ function Projects() {
               <p className="mt-4 text-sm leading-7 text-white/65 sm:text-base">
                 {FEATURED_PROJECT.description}
               </p>
+              <ul className="m-0 mt-5 list-none space-y-2 p-0">
+                {FEATURED_PROJECT.highlights.map((item) => (
+                  <li key={item} className="flex gap-3 text-sm leading-6 text-white/75">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-mintGlass" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
               <div className="mt-6 flex flex-wrap gap-3">
                 {FEATURED_PROJECT.tags.map((tag) => (
                   <span
@@ -102,12 +134,12 @@ function Projects() {
                   {PROJECT_COPY.viewLive} <BsArrowUpRight />
                 </a>
                 <a
-                  href={FEATURED_PROJECT.ghLink}
+                  href={FEATURED_PROJECT.playLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-5 py-3 font-bold text-white no-underline transition hover:border-mintGlass/45 hover:text-mintGlass"
                 >
-                  {PROJECT_COPY.sourceCode} <BsArrowUpRight />
+                  <FaGooglePlay /> Google Play
                 </a>
                 {FEATURED_PROJECT.designLink && FEATURED_PROJECT.designLink !== "#" && (
                   <a
