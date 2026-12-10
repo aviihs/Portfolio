@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import myImg from "../../Assets/shiva.avif";
 import Tilt from "react-parallax-tilt";
+import { PartyPop, ShotOverlay } from "../Effects/PhotoFx";
 
 function Home2() {
   return (
@@ -53,6 +54,7 @@ function Home2() {
             className="mx-auto w-full max-w-sm"
           >
             <Tilt
+              className="group"
               tiltMaxAngleX={7}
               tiltMaxAngleY={7}
               perspective={1100}
@@ -64,7 +66,8 @@ function Home2() {
               glareBorderRadius="1.75rem"
               transitionSpeed={900}
             >
-              <figure className="group relative m-0">
+              <figure className="relative m-0">
+                <PartyPop />
                 {/* Glow that intensifies on hover */}
                 <div
                   aria-hidden
@@ -79,11 +82,11 @@ function Home2() {
                       alt="Shiva Bhusal"
                       fill
                       sizes="(min-width: 1024px) 384px, 90vw"
-                      className="object-cover object-top grayscale-[25%] transition duration-700 ease-out group-hover:scale-110 group-hover:grayscale-0"
+                      className="object-cover object-top transition duration-700 ease-out group-hover:scale-110 group-hover:saturate-[1.08]"
                     />
 
-                    {/* Colour wash + bottom fade */}
-                    <div className="absolute inset-0 bg-gradient-to-tr from-violetMist/25 via-transparent to-mintGlass/20 mix-blend-soft-light transition-opacity duration-500 group-hover:opacity-0" />
+                    {/* Colour wash on hover + shine, then bottom fade */}
+                    <ShotOverlay />
                     <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/85 to-transparent" />
 
                     {/* Caption slides up on hover */}

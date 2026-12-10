@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BLOG_COPY, DEFAULT_AUTHOR_NAME } from "../../constants/blogs";
 import { formatDate, stripHtml } from "../../lib/wordpress-cms/format";
+import { PartyPop, ShotOverlay } from "../Effects/PhotoFx";
 import type { PostCard as PostCardType } from "../../lib/wordpress-cms/types";
 
 export default function PostCard({
@@ -41,6 +42,8 @@ export default function PostCard({
               {BLOG_COPY.noImage}
             </div>
           )}
+          <ShotOverlay />
+          <PartyPop />
           <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
           {category && (
             <span className="absolute bottom-4 left-4 rounded-full border border-white/15 bg-ink/70 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">

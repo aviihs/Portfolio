@@ -1,5 +1,6 @@
 "use client";
 
+import { PartyPop } from "../Effects/PhotoFx";
 import React from "react";
 import { motion } from "framer-motion";
 import Particle from "../Particle";
@@ -60,11 +61,12 @@ function About() {
             </motion.div>
             <motion.div
               {...scaleIn}
-              className="relative mx-auto w-full max-w-lg"
+              className="group relative mx-auto w-full max-w-lg"
             >
+              <PartyPop />
               <div className="absolute inset-6 rounded-[2rem] bg-mintGlass/10 blur-3xl" />
               <div className="relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-white/[0.055] p-6 shadow-2xl shadow-black/20 backdrop-blur-xl">
-                <img src={laptopImg.src} alt="about" className="mx-auto w-full max-w-sm" />
+                <img src={laptopImg.src} alt="about" className="mx-auto w-full max-w-sm transition duration-500 group-hover:scale-105" />
                 <div className="mt-6 grid grid-cols-2 gap-3">
                   {ABOUT_METRICS.map(([value, label]) => (
                     <motion.div

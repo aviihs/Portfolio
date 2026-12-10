@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import homeLogo from "../../Assets/home-main.svg";
 import Particle from "../Particle";
 import Home2 from "./Home2";
+import { PartyPop } from "../Effects/PhotoFx";
 import Type from "./Type";
 import { fadeUp, scaleIn, viewportFadeUp } from "../../constants/animations";
 import {
@@ -69,12 +70,13 @@ function Home() {
               </p>
           </motion.div>
 
-          <motion.div {...scaleIn} className="relative">
+          <motion.div {...scaleIn} className="group relative">
+            <PartyPop />
             <div className="absolute inset-8 rounded-full bg-violetMist/20 blur-3xl" />
               <Image
                 src={homeLogo}
                 alt={`${SITE_AUTHOR} workspace illustration`}
-                className="relative mx-auto max-h-[460px] w-full max-w-md"
+                className="relative mx-auto max-h-[460px] w-full max-w-md transition duration-500 group-hover:scale-105 group-hover:-rotate-1"
                 priority
               />
           </motion.div>

@@ -5,7 +5,7 @@ import { CgWebsite } from "react-icons/cg";
 import { BsArrowUpRight, BsGithub } from "react-icons/bs";
 import { FaGooglePlay } from "react-icons/fa";
 import ProjectLogo, { type ProjectLogoData } from "./ProjectLogo";
-import { PartyPop, SHOT_IMAGE_CLASS, ShotOverlay } from "./ShotFx";
+import { PartyPop, SHOT_IMAGE_CLASS, ShotOverlay } from "../Effects/PhotoFx";
 import {
   PROJECT_CARD_ACCENT_STYLES,
   PROJECT_CARD_COPY,

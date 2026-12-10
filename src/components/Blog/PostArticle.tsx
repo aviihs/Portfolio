@@ -3,6 +3,7 @@ import Link from "next/link";
 import { DEFAULT_AUTHOR_NAME } from "../../constants/blogs";
 import type { TocItem } from "../../lib/wordpress-cms/content";
 import type { Author, Category, ImageNode } from "../../lib/wordpress-cms/types";
+import { PartyPop, ShotOverlay } from "../Effects/PhotoFx";
 import BlogShell from "./BlogShell";
 import JsonLd from "./JsonLd";
 import { TocMobile, TocSidebar } from "./Toc";
@@ -96,7 +97,8 @@ export default function PostArticle(p: PostArticleProps) {
         </header>
 
         {img?.sourceUrl && (
-          <div className="mt-10 overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.04] shadow-glow">
+          <div className="group relative mt-10 overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.04] shadow-glow">
+            <PartyPop />
             <Image
               src={img.sourceUrl}
               alt={img.altText || p.title}
@@ -104,8 +106,9 @@ export default function PostArticle(p: PostArticleProps) {
               height={img.mediaDetails?.height || 630}
               priority
               sizes="(min-width: 1024px) 1024px, 100vw"
-              className="max-h-[580px] w-full object-cover"
+              className="max-h-[580px] w-full object-cover transition duration-[900ms] ease-out group-hover:scale-[1.03]"
             />
+            <ShotOverlay />
           </div>
         )}
 
