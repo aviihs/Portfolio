@@ -19,7 +19,7 @@ export default function IndexHeader({
       <h1 className="mt-6 text-4xl font-black leading-tight text-white sm:text-6xl lg:text-7xl">
         {title}{" "}
         {accent && (
-          <span className="bg-gradient-to-r from-accent via-brand to-pop bg-clip-text text-transparent">
+          <span className="text-accent">
             {accent}
           </span>
         )}

@@ -71,11 +71,11 @@ function Home2() {
                 {/* Glow that intensifies on hover */}
                 <div
                   aria-hidden
-                  className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-accent/40 via-brand/30 to-pop/40 opacity-50 blur-2xl transition duration-500 group-hover:opacity-90 group-hover:blur-3xl"
+                  className="absolute -inset-3 rounded-[2rem] bg-accent/30 opacity-50 blur-2xl transition duration-500 group-hover:opacity-90 group-hover:blur-3xl"
                 />
 
                 {/* Gradient frame */}
-                <div className="relative rounded-[1.75rem] bg-gradient-to-br from-accent via-brand to-pop p-[2px] shadow-2xl shadow-black/40 transition duration-500 group-hover:from-accent group-hover:to-brand">
+                <div className="relative rounded-[1.75rem] bg-accent/60 p-[2px] shadow-2xl shadow-black/40 transition duration-500 group-hover:from-accent group-hover:to-brand">
                   <div className="relative aspect-[3/4] overflow-hidden rounded-[1.65rem] bg-ink">
                     <Image
                       src={myImg}
