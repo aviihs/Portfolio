@@ -2,13 +2,12 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { CgGitFork } from "react-icons/cg";
 import { AiFillStar, AiOutlineClose } from "react-icons/ai";
-import logo from "../Assets/logo.png";
+import ThemeToggle from "./Layout/ThemeToggle";
 import {
   NAV_ITEMS,
   PORTFOLIO_REPO_URL,
@@ -106,7 +105,9 @@ function NavBar() {
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <Link href="/" className="inline-flex items-center gap-3 text-white no-underline">
-          <Image src={logo} className="h-9 w-auto" alt={SITE_AUTHOR} priority />
+          <span className="text-3xl font-black tracking-tight text-accent" aria-label={SITE_AUTHOR}>
+            Sb<span className="text-brand">.</span>
+          </span>
         </Link>
 
         {/* Desktop links */}
@@ -140,9 +141,12 @@ function NavBar() {
             <CgGitFork className="text-lg" />
             <AiFillStar className="text-lg" />
           </a>
+          <ThemeToggle />
         </div>
 
-        {/* Mobile trigger */}
+        {/* Mobile controls */}
+        <div className="flex items-center gap-2 md:hidden">
+        <ThemeToggle />
         <button
           type="button"
           aria-label="Open menu"
@@ -154,6 +158,7 @@ function NavBar() {
           <span className="h-[2px] w-5 rounded-full bg-current" />
           <span className="h-[2px] w-3 self-end rounded-full bg-current" style={{ marginRight: 12 }} />
         </button>
+        </div>
       </nav>
 
       {isClient &&
@@ -176,7 +181,7 @@ function NavBar() {
                   role="dialog"
                   aria-modal="true"
                   aria-label="Main menu"
-                  className="absolute inset-y-0 right-0 flex w-[84%] max-w-sm flex-col border-l border-white/10 bg-[#0E1020] shadow-2xl shadow-black/50"
+                  className="absolute inset-y-0 right-0 flex w-[84%] max-w-sm flex-col border-l border-white/10 bg-ink shadow-2xl shadow-black/50"
                   initial={{ x: "100%" }}
                   animate={{ x: 0 }}
                   exit={{ x: "100%" }}
@@ -189,7 +194,7 @@ function NavBar() {
                   }}
                 >
                   <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
-                    <Image src={logo} className="h-8 w-auto" alt={SITE_AUTHOR} />
+                    <span className="text-2xl font-black tracking-tight text-accent">Sb<span className="text-brand">.</span></span>
                     <button
                       type="button"
                       aria-label="Close menu"

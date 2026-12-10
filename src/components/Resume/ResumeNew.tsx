@@ -32,7 +32,7 @@ function ResumeDownloadButton({ variant }: ResumeDownloadButtonProps) {
 function ResumeNew() {
   return (
     <main className="min-h-screen overflow-hidden px-4 py-28 text-white sm:px-6 lg:px-8">
-      <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_18%_12%,rgba(174,178,224,0.14),transparent_30%),radial-gradient(circle_at_84%_12%,rgba(122,126,163,0.16),transparent_30%),linear-gradient(135deg,#0E1020_0%,#171A30_48%,#1D2040_100%)]" />
+      <div className="pointer-events-none fixed inset-0 -z-10 page-bg" />
         <Particle />
       <motion.div
         {...viewportFadeUp}
@@ -46,7 +46,7 @@ function ResumeNew() {
           <iframe
             src={RESUME_PDF_PATH}
             title="Shiva Bhusal Resume"
-            className="h-[82vh] w-full rounded-2xl bg-white"
+            className="h-[82vh] w-full rounded-2xl bg-[#ffffff]"
             loading="lazy"
           />
         </div>

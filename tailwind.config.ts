@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: [
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -8,18 +9,27 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Brand: Taskify slate/indigo palette, adapted for a dark UI.
-        ink: "#0E1020",
-        brand: { DEFAULT: "#7A7EA3", deep: "#585C83", dark: "#3E425F" },
-        accent: "#AEB2E0",
-        warn: "#DDB265",
-        // Status colours (fg = readable on dark surfaces).
-        success: { DEFAULT: "#3B8A5A", fg: "#7CCB9B" },
-        info: { DEFAULT: "#3F74AD", fg: "#8DB6E3" },
-        danger: { DEFAULT: "#C2483E", fg: "#EE8D85" },
+        // Theme-aware tokens (values live in globals.css as RGB triplets).
+        // `white` = foreground, `ink` = page background, so existing utilities flip with the theme.
+        white: "rgb(var(--fg) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        brand: {
+          DEFAULT: "rgb(var(--brand) / <alpha-value>)",
+          deep: "#585C83",
+          dark: "#3E425F",
+        },
+        accent: "rgb(var(--accent) / <alpha-value>)",
+        warn: "rgb(var(--warn) / <alpha-value>)",
+        success: { DEFAULT: "#3B8A5A", fg: "rgb(var(--success-fg) / <alpha-value>)" },
+        info: { DEFAULT: "#3F74AD", fg: "rgb(var(--info-fg) / <alpha-value>)" },
+        danger: { DEFAULT: "#C2483E", fg: "rgb(var(--danger-fg) / <alpha-value>)" },
+      },
+      fontFamily: {
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       boxShadow: {
-        glow: "0 24px 80px rgba(122, 126, 163, 0.22)",
+        glow: "0 24px 80px rgb(var(--brand) / 0.25)",
       },
       animation: {
         "fade-up": "fadeUp 0.7s ease both",
@@ -68,19 +78,19 @@ const config: Config = {
     function ({ addComponents }) {
       addComponents({
         ".blog-content": {
-          color: "rgba(255,255,255,0.78)",
+          color: "rgb(var(--fg) / 0.78)",
           fontSize: "1.05rem",
           lineHeight: "1.9",
         },
         ".blog-content h2": {
-          color: "#fff",
+          color: "rgb(var(--fg))",
           fontSize: "1.8rem",
           fontWeight: "800",
           marginTop: "2.8rem",
           marginBottom: "1rem",
         },
         ".blog-content h3": {
-          color: "#fff",
+          color: "rgb(var(--fg))",
           fontSize: "1.35rem",
           fontWeight: "750",
           marginTop: "2rem",
@@ -90,7 +100,7 @@ const config: Config = {
           marginBottom: "1.35rem",
         },
         ".blog-content a": {
-          color: "#AEB2E0",
+          color: "rgb(var(--accent))",
           textDecoration: "none",
         },
         ".blog-content img": {
@@ -100,8 +110,8 @@ const config: Config = {
           margin: "1.75rem 0",
         },
         ".blog-content blockquote": {
-          borderLeft: "3px solid #7A7EA3",
-          background: "rgba(122,126,163,0.12)",
+          borderLeft: "3px solid rgb(var(--brand))",
+          background: "rgb(var(--brand) / 0.12)",
           borderRadius: "0 0.85rem 0.85rem 0",
           margin: "2rem 0",
           padding: "1rem 1.25rem",
@@ -114,7 +124,7 @@ const config: Config = {
         },
         ".blog-content > *:first-child": { marginTop: "0" },
         ".blog-content h4": {
-          color: "#fff",
+          color: "rgb(var(--fg))",
           fontSize: "1.15rem",
           fontWeight: "700",
           marginTop: "1.6rem",
@@ -139,17 +149,17 @@ const config: Config = {
           marginTop: "0.6rem",
           textAlign: "center",
           fontSize: "0.85rem",
-          color: "rgba(255,255,255,0.5)",
+          color: "rgb(var(--fg) / 0.5)",
         },
         ".blog-content code": {
           fontFamily: "inherit",
           fontSize: "0.9em",
         },
         ".blog-content :not(pre) > code": {
-          background: "rgba(255,255,255,0.08)",
+          background: "rgb(var(--fg) / 0.08)",
           borderRadius: "0.4rem",
           padding: "0.15rem 0.4rem",
-          color: "#DDB265",
+          color: "rgb(var(--warn))",
         },
         ".blog-content pre code": { background: "none", padding: "0" },
         ".blog-content pre.shiki": { margin: "1.75rem 0", fontSize: "0.9rem", lineHeight: "1.7" },
@@ -161,14 +171,14 @@ const config: Config = {
           margin: "1.75rem 0",
         },
         ".blog-content th, .blog-content td": {
-          border: "1px solid rgba(255,255,255,0.12)",
+          border: "1px solid rgb(var(--fg) / 0.12)",
           padding: "0.6rem 0.9rem",
           textAlign: "left",
         },
-        ".blog-content th": { background: "rgba(255,255,255,0.06)", color: "#fff" },
+        ".blog-content th": { background: "rgb(var(--fg) / 0.06)", color: "rgb(var(--fg))" },
         ".blog-content hr": {
           border: "0",
-          borderTop: "1px solid rgba(255,255,255,0.12)",
+          borderTop: "1px solid rgb(var(--fg) / 0.12)",
           margin: "2.5rem 0",
         },
         ".blog-content iframe, .blog-content video": {

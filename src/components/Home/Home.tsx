@@ -23,7 +23,7 @@ function Home() {
         className="relative min-h-screen px-4 pt-28 text-white sm:px-6 lg:px-8"
         id="home"
       >
-        <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_18%_12%,rgba(174,178,224,0.16),transparent_30%),radial-gradient(circle_at_84%_12%,rgba(122,126,163,0.18),transparent_30%),linear-gradient(135deg,#0E1020_0%,#171A30_48%,#1D2040_100%)]" />
+        <div className="pointer-events-none fixed inset-0 -z-10 page-bg" />
         <Particle />
         <div className="mx-auto grid max-w-7xl items-center gap-12 py-16 lg:grid-cols-[1.1fr_0.9fr]">
           <motion.div {...fadeUp}>
