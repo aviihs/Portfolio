@@ -43,13 +43,6 @@ export const SITE_PAGES = [
     priority: 0.8,
   },
   {
-    path: "/expertise",
-    title: "Expertise & Services",
-    description:
-      "Technical expertise and services from Shiva Bhusal: full-stack web, Flutter mobile apps, backend APIs, WordPress and WooCommerce, and UI implementation from Figma.",
-    priority: 0.8,
-  },
-  {
     path: "/project",
     title: "Projects",
     description:
@@ -62,13 +55,6 @@ export const SITE_PAGES = [
     description:
       "Read Shiva Bhusal's notes on development, design, SEO, React, Next.js, WordPress, and building digital products.",
     priority: 0.8,
-  },
-  {
-    path: "/experience",
-    title: "Experience",
-    description:
-      "Professional journey of Shiva Bhusal: WordPress development, freelance web and mobile projects, independent product development and the process behind the work.",
-    priority: 0.7,
   },
   {
     path: "/resume",
