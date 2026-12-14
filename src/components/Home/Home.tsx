@@ -29,7 +29,7 @@ function Home() {
                 {HERO.eyebrow}
               </div>
 
-              <h1 className="mt-7 max-w-4xl text-5xl font-black leading-[1.05] tracking-tight sm:text-7xl">
+              <h1 data-gsap="title" className="mt-7 max-w-4xl text-5xl font-black leading-[1.05] tracking-tight sm:text-7xl">
                 {HERO.headline}
               </h1>
               <p className="mt-3 text-2xl font-bold text-accent sm:text-3xl">{HERO.support}</p>
@@ -71,6 +71,7 @@ function Home() {
 
           <motion.div {...scaleIn} className="group relative">
             <PartyPop />
+            <div data-gsap="parallax">
             <div className="absolute inset-8 rounded-full bg-brand/20 blur-3xl" />
               <Image
                 src={homeLogo}
@@ -78,6 +79,7 @@ function Home() {
                 className="relative mx-auto max-h-[460px] w-full max-w-md transition duration-500 group-hover:scale-105 group-hover:-rotate-1"
                 priority
               />
+            </div>
           </motion.div>
         </div>
       </div>

@@ -35,7 +35,7 @@ function Projects() {
               <BsStars />
               {PROJECT_COPY.eyebrow}
             </span>
-            <h1 className="mt-6 max-w-4xl text-5xl font-black leading-tight sm:text-7xl">
+            <h1 data-gsap="title" className="mt-6 max-w-4xl text-5xl font-black leading-tight sm:text-7xl">
               {PROJECT_COPY.titleLead}{" "}
               <strong className="text-accent">
                 {PROJECT_COPY.titleAccent}

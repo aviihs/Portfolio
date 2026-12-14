@@ -1,18 +1,19 @@
 import { BsCodeSlash, BsPencilSquare, BsRocketTakeoff, BsSearch } from "react-icons/bs";
+import { Stagger, StaggerItem } from "../Effects/Motion";
 import Section, { CARD } from "./Section";
 import { PROCESS, SERVICES } from "../../constants/home";
 
 export function Services() {
   return (
     <Section id="services" eyebrow="Services" title="What I can build for you.">
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {SERVICES.map((s) => (
-          <div key={s.title} className={`${CARD} p-6 transition hover:border-accent/40`}>
+          <StaggerItem key={s.title} className={`${CARD} p-6 transition hover:-translate-y-1 hover:border-accent/40`}>
             <h3 className="m-0 text-lg font-black">{s.title}</h3>
             <p className="mt-3 text-sm leading-7 text-white/60">{s.text}</p>
-          </div>
+          </StaggerItem>
         ))}
-      </div>
+      </Stagger>
     </Section>
   );
 }
@@ -24,10 +25,12 @@ export function Process() {
     <Section id="process" eyebrow="Approach" title="How I bring ideas to life.">
       <ol className="relative m-0 grid list-none gap-10 p-0 lg:grid-cols-4 lg:gap-6">
         {/* connecting line: vertical on mobile, horizontal on desktop */}
-        <span
-          aria-hidden
-          className="absolute bottom-6 left-6 top-6 w-px bg-white/15 lg:bottom-auto lg:left-6 lg:right-6 lg:top-6 lg:h-px lg:w-auto"
-        />
+        <span aria-hidden className="absolute bottom-6 left-6 top-6 w-px bg-white/15 lg:hidden">
+          <span data-gsap="line-y" className="block h-full w-full bg-accent" />
+        </span>
+        <span aria-hidden className="absolute left-6 right-6 top-6 hidden h-px bg-white/15 lg:block">
+          <span data-gsap="line-x" className="block h-full w-full bg-accent" />
+        </span>
         {PROCESS.map((p, i) => {
           const Icon = PROCESS_ICONS[i];
           return (
