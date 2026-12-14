@@ -3,9 +3,11 @@ import {
   AiFillInstagram,
   AiOutlineFundProjectionScreen,
   AiOutlineHome,
+  AiOutlineMail,
   AiOutlineUser,
   AiOutlineYoutube,
 } from "react-icons/ai";
+import { BsBriefcase, BsCodeSlash } from "react-icons/bs";
 import { CgFileDocument } from "react-icons/cg";
 import { FaLinkedinIn } from "react-icons/fa";
 
@@ -46,6 +48,11 @@ export const NAV_ITEMS = [
     icon: AiOutlineUser,
   },
   {
+    path: "/expertise",
+    label: "Expertise",
+    icon: BsCodeSlash,
+  },
+  {
     path: "/project",
     label: "Projects",
     icon: AiOutlineFundProjectionScreen,
@@ -56,9 +63,19 @@ export const NAV_ITEMS = [
     icon: CgFileDocument,
   },
   {
+    path: "/experience",
+    label: "Experience",
+    icon: BsBriefcase,
+  },
+  {
     path: "/resume",
     label: "Resume",
     icon: CgFileDocument,
+  },
+  {
+    path: "/contact",
+    label: "Contact",
+    icon: AiOutlineMail,
   },
 ];
 

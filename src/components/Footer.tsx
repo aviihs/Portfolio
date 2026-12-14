@@ -1,29 +1,20 @@
 import { SITE_AUTHOR, SOCIAL_LINKS } from "../constants/site";
 
 function Footer() {
-  let date = new Date();
-  let year = date.getFullYear();
+  const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-white/10 bg-ink/80 px-4 py-8 text-white backdrop-blur-xl sm:px-6 lg:px-8">
-      <div className="mx-auto grid max-w-7xl items-center gap-6 text-center text-sm text-white/65 md:grid-cols-3">
+    <footer className="border-t border-white/10 bg-ink/80 px-4 py-10 text-white sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
         <div>
-          <h3 className="m-0 text-sm">
-            Designed and Developed by{" "}
-            <a
-              href="https://www.instagram.com/av_ihs__"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-accent no-underline"
-            >
-              {SITE_AUTHOR}.
-            </a>
-          </h3>
+          <p className="m-0 text-lg font-black">{SITE_AUTHOR}</p>
+          <p className="m-0 mt-1 text-sm text-white/60">Software Engineer · Product Builder</p>
+          <p className="m-0 text-sm text-white/60">Kathmandu, Nepal</p>
+          <p className="m-0 mt-3 text-xs text-white/45">
+            Designed and developed by {SITE_AUTHOR}. Copyright © {year} {SITE_AUTHOR}.
+          </p>
         </div>
-        <div>
-          <h3 className="m-0 text-sm">Copyright © {year} SB</h3>
-        </div>
-        <div>
-          <ul className="m-0 flex list-none justify-center gap-3 p-0 md:justify-end">
+        <div className="flex flex-col items-center gap-4 md:items-end">
+          <ul className="m-0 flex list-none gap-3 p-0">
             {SOCIAL_LINKS.map(({ href, icon: Icon, label }) => (
               <li key={label}>
                 <a
@@ -38,6 +29,9 @@ function Footer() {
               </li>
             ))}
           </ul>
+          <a href="#top" className="text-sm font-bold text-white/70 no-underline hover:text-accent">
+            Back to top ↑
+          </a>
         </div>
       </div>
     </footer>

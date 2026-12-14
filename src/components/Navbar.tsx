@@ -35,6 +35,7 @@ function useIsClient() {
 }
 
 function isActive(path: string, pathname: string) {
+  if (path.includes("#")) return false;
   return path === "/"
     ? pathname === "/"
     : pathname === path || pathname.startsWith(`${path}/`);

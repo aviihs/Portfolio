@@ -105,7 +105,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
       </head>
-      <body>
+      <body id="top">
         {/* Google Tag Manager  */}
         <Script id="google-tag-manager" strategy="afterInteractive">
           {`

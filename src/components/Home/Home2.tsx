@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import myImg from "../../Assets/shiva.avif";
 import Tilt from "react-parallax-tilt";
+import { ABOUT_HOME } from "../../constants/home";
 import { PartyPop, ShotOverlay } from "../Effects/PhotoFx";
 
 function Home2() {
@@ -17,32 +18,21 @@ function Home2() {
             className="rounded-[1.5rem] border border-white/10 bg-white/[0.055] p-6 shadow-2xl shadow-black/20 backdrop-blur-xl sm:p-8"
           >
             <span className="text-xs font-black uppercase tracking-[0.24em] text-accent">
-              A little about my approach
+              {ABOUT_HOME.eyebrow}
             </span>
-            <h2 className="mt-4 text-3xl font-black sm:text-5xl">
-              Thoughtful products, built from the <span className="text-accent">inside out.</span>
-            </h2>
-            <p className="mt-6 text-base leading-8 text-white/70">
-              I enjoy taking a product from its first rough idea to a reliable thing people can use.
-              That means shaping the interface, designing the data flow, building the API, and
-              refining the details that make software feel effortless.
-            </p>
+            <h2 className="mt-4 text-3xl font-black sm:text-4xl">{ABOUT_HOME.title}</h2>
+            {ABOUT_HOME.paragraphs.map((t) => (
+              <p key={t} className="mt-5 text-base leading-8 text-white/70">{t}</p>
+            ))}
             <p className="mt-5 text-base leading-8 text-white/70">
-              My day-to-day toolkit includes <strong className="text-accent">React, Next.js,
-              Node.js, WordPress, React Native, and Figma</strong>. I care about performance,
-              maintainability, and clean experiences that work just as well on a phone as they do
-              on a large screen.
-            </p>
-            <p className="mt-5 text-base leading-8 text-white/70">
-              Outside software, music keeps me curious. I play guitar, experiment with production,
-              and share original work such as{" "}
+              {ABOUT_HOME.note}{" "}
               <a
-                href="https://www.youtube.com/@avihs010"
+                href="https://www.youtube.com/watch?v=KwApRqUZDGc"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-bold text-accent no-underline hover:text-white"
+                className="font-bold text-accent no-underline hover:underline"
               >
-                Nyano Jhari
+                Hear Nyano Jhari
               </a>.
             </p>
           </motion.div>

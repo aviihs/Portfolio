@@ -43,6 +43,13 @@ export const SITE_PAGES = [
     priority: 0.8,
   },
   {
+    path: "/expertise",
+    title: "Expertise & Services",
+    description:
+      "Technical expertise and services from Shiva Bhusal: full-stack web, Flutter mobile apps, backend APIs, WordPress and WooCommerce, and UI implementation from Figma.",
+    priority: 0.8,
+  },
+  {
     path: "/project",
     title: "Projects",
     description:
@@ -57,11 +64,25 @@ export const SITE_PAGES = [
     priority: 0.8,
   },
   {
+    path: "/experience",
+    title: "Experience",
+    description:
+      "Professional journey of Shiva Bhusal: WordPress development, freelance web and mobile projects, independent product development and the process behind the work.",
+    priority: 0.7,
+  },
+  {
     path: "/resume",
     title: "Resume",
     description:
       "View and download Shiva Bhusal's resume for full stack development, React Native, PHP, WordPress, and SEO work.",
     priority: 0.7,
+  },
+  {
+    path: "/contact",
+    title: "Contact",
+    description:
+      "Get in touch with Shiva Bhusal, a software developer from Kathmandu, Nepal, to discuss a new product, website or mobile app.",
+    priority: 0.8,
   },
 ];
 

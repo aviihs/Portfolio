@@ -9,12 +9,9 @@ import Particle from "../Particle";
 import Home2 from "./Home2";
 import { PartyPop } from "../Effects/PhotoFx";
 import Type from "./Type";
-import { fadeUp, scaleIn, viewportFadeUp } from "../../constants/animations";
-import {
-  SITE_AUTHOR,
-  SOCIAL_LINKS,
-  UPWORK_PROFILE_URL,
-} from "../../constants/site";
+import { fadeUp, scaleIn } from "../../constants/animations";
+import { SITE_AUTHOR, RESUME_PDF_PATH } from "../../constants/site";
+import { HERO } from "../../constants/home";
 
 function Home() {
   return (
@@ -28,45 +25,47 @@ function Home() {
         <div className="mx-auto grid max-w-7xl items-center gap-12 py-16 lg:grid-cols-[1.1fr_0.9fr]">
           <motion.div {...fadeUp}>
               <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-4 py-2 text-xs font-black uppercase tracking-[0.2em] text-accent">
-                <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_14px_rgba(174,178,224,0.9)]" />
-                Software engineer · Product builder
+                <span className="h-2 w-2 rounded-full bg-accent" />
+                {HERO.eyebrow}
               </div>
 
-              <h1 className="mt-7 max-w-4xl text-5xl font-black leading-[1.05] tracking-tight sm:text-7xl lg:text-8xl">
-                It&apos;s me{" "}
-                <strong className="text-accent">
-                  SHIVA BHUSAL
-                </strong>
+              <h1 className="mt-7 max-w-4xl text-5xl font-black leading-[1.05] tracking-tight sm:text-7xl">
+                {HERO.headline}
               </h1>
+              <p className="mt-3 text-2xl font-bold text-accent sm:text-3xl">{HERO.support}</p>
 
-              <p className="mt-7 max-w-2xl text-base leading-8 text-white/65 sm:text-lg">
-                Full-stack and mobile developer from Kathmandu, building fast and useful digital
-                products.
+              <p className="mt-6 max-w-2xl text-base leading-8 text-white/65 sm:text-lg">
+                {HERO.description}
               </p>
 
-              <div className="mt-8 text-xl font-bold text-accent sm:text-2xl">
+              <div className="mt-6 text-lg font-bold text-white/80 sm:text-xl">
                 <Type />
               </div>
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href="/project"
-                  className="inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 text-base font-black text-ink no-underline shadow-glow transition hover:-translate-y-1 hover:bg-white"
+                  className="inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 text-base font-black text-ink no-underline transition hover:-translate-y-1"
                 >
                   Explore my work <span className="ml-2">↗</span>
                 </Link>
-                <a
-                  href={UPWORK_PROFILE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/contact"
                   className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.06] px-6 py-3 text-base font-bold text-white no-underline transition hover:-translate-y-1 hover:border-accent/45 hover:text-accent"
                 >
-                  Start a conversation
+                  Let&apos;s talk
+                </Link>
+                <a
+                  href={RESUME_PDF_PATH}
+                  download
+                  className="inline-flex items-center justify-center rounded-full px-4 py-3 text-base font-bold text-white/75 no-underline transition hover:text-accent"
+                >
+                  Download resume ↓
                 </a>
               </div>
 
-              <p className="mt-7 text-sm font-semibold text-white/40">
-                Kathmandu, Nepal <span className="mx-2 text-accent/60">•</span> Web, mobile &amp; product engineering
+              <p className="mt-7 text-sm font-semibold text-white/45">
+                {HERO.meta.join("  •  ")}
               </p>
           </motion.div>
 
@@ -84,32 +83,6 @@ function Home() {
       </div>
       <Home2 />
 
-      <div className="px-4 pb-20 pt-12 text-center text-white sm:px-6 lg:px-8">
-        <motion.div
-          {...viewportFadeUp}
-          className="mx-auto max-w-4xl"
-        >
-            <h2 className="text-3xl font-black sm:text-4xl">Let&apos;s build something useful.</h2>
-            <p className="mt-3 text-white/60">
-              Find me online, follow what I&apos;m building, or start a conversation.
-            </p>
-            <ul className="mt-8 flex list-none flex-wrap justify-center gap-4 p-0">
-              {SOCIAL_LINKS.map(({ href, icon: Icon, label }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={label}
-                    className="grid h-12 w-12 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-xl text-white transition hover:-translate-y-1 hover:border-accent/50 hover:text-accent"
-                  >
-                    <Icon />
-                  </a>
-                </li>
-              ))}
-            </ul>
-        </motion.div>
-      </div>
     </section>
   );
 }
