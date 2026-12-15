@@ -48,20 +48,31 @@ function KathmanduTime() {
 }
 
 export default function Contact() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [copied, setCopied] = useState(false);
   const [subject, setSubject] = useState("");
 
-  // No form backend exists, so the form opens the visitor's mail app, pre-filled.
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const d = new FormData(e.currentTarget);
-    const body = `${d.get("message")}\n\n— ${d.get("name")} (${d.get("email")})`;
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-      String(d.get("subject") || "Hello from your portfolio")
-    )}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    const form = e.currentTarget;
+    const d = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(d),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      setStatus("sent");
+      form.reset();
+      setSubject("");
+    } catch {
+      setStatus("error");
+    }
   }
+
+  const mailtoFallback = `mailto:${CONTACT_EMAIL}`;
 
   async function copyEmail() {
     try {
@@ -205,16 +216,22 @@ export default function Contact() {
                 <label htmlFor="c-msg" className={label}>Tell me about your project</label>
               </div>
 
+              {/* honeypot: hidden from people, bots fill it */}
+              <input name="company" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
+
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 font-black text-ink transition hover:-translate-y-0.5"
+                disabled={status === "sending"}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 font-black text-ink transition hover:-translate-y-0.5 disabled:opacity-60"
               >
-                Send message <BsArrowUpRight />
+                {status === "sending" ? "Sending…" : <>Send message <BsArrowUpRight /></>}
               </button>
-              <p className="m-0 text-xs text-white/45" role="status">
-                {sent
-                  ? "Your email app should open with the message ready to send."
-                  : `This opens your email app, addressed to ${CONTACT_EMAIL}.`}
+              <p className={`m-0 text-sm ${status === "error" ? "text-danger-fg" : status === "sent" ? "text-success-fg" : "text-white/45"}`} role="status">
+                {status === "sent" && "Thanks! Your message is on its way. I'll reply by email."}
+                {status === "error" && (
+                  <>Couldn&apos;t send it just now. Please email me directly at <a className="underline" href={mailtoFallback}>{CONTACT_EMAIL}</a>.</>
+                )}
+                {(status === "idle" || status === "sending") && "Your message goes straight to my inbox."}
               </p>
             </form>
           </Reveal>
