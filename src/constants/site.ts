@@ -3,6 +3,7 @@ import {
   AiFillInstagram,
   AiOutlineFundProjectionScreen,
   AiOutlineHome,
+  AiOutlineMail,
   AiOutlineUser,
   AiOutlineYoutube,
 } from "react-icons/ai";
@@ -59,6 +60,11 @@ export const NAV_ITEMS = [
     path: "/resume",
     label: "Resume",
     icon: CgFileDocument,
+  },
+  {
+    path: "/contact",
+    label: "Contact",
+    icon: AiOutlineMail,
   },
 ];
 

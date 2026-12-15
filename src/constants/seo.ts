@@ -63,6 +63,13 @@ export const SITE_PAGES = [
       "View and download Shiva Bhusal's resume for full stack development, React Native, PHP, WordPress, and SEO work.",
     priority: 0.7,
   },
+  {
+    path: "/contact",
+    title: "Contact",
+    description:
+      "Get in touch with Shiva Bhusal, a software developer from Kathmandu, Nepal, to discuss a new product, website or mobile app.",
+    priority: 0.8,
+  },
 ];
 
 export const PERSON_SCHEMA = {

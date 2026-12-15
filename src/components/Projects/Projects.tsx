@@ -1,5 +1,7 @@
 "use client";
 
+import { MORE_PRODUCTS } from "../../constants/home";
+
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -33,7 +35,7 @@ function Projects() {
               <BsStars />
               {PROJECT_COPY.eyebrow}
             </span>
-            <h1 className="mt-6 max-w-4xl text-5xl font-black leading-tight sm:text-7xl">
+            <h1 data-gsap="title" className="mt-6 max-w-4xl text-5xl font-black leading-tight sm:text-7xl">
               {PROJECT_COPY.titleLead}{" "}
               <strong className="text-accent">
                 {PROJECT_COPY.titleAccent}
@@ -173,6 +175,19 @@ function Projects() {
           ))}
         </div>
 
+      <section className="pt-16">
+        <div className="rounded-2xl border border-white/10 bg-white/[0.055] p-6">
+          <p className="m-0 text-xs font-black uppercase tracking-[0.2em] text-accent">Also building</p>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {MORE_PRODUCTS.map((m) => (
+              <div key={m.title}>
+                <h3 className="m-0 text-lg font-black">{m.title}</h3>
+                <p className="m-0 text-sm text-white/60">{m.category}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
       <section className="pt-24">
           <motion.div
             {...viewportFadeUp}
