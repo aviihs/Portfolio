@@ -90,12 +90,6 @@ export const PROCESS = [
   { n: "04", title: "Refine & deliver", text: "Test, optimise, deploy and keep improving the product." },
 ];
 
-// Products without public screenshots or verified feature lists yet.
-export const MORE_PRODUCTS = [
-  { title: "HisabKitab", category: "Finance / business management product" },
-  { title: "YatraOS", category: "Bus transportation & counter management SaaS" },
-];
-
 export const CONTACT_LINKS = [
   { label: "Email", value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
   { label: "GitHub", value: "github.com/aviihs", href: "https://github.com/aviihs" },

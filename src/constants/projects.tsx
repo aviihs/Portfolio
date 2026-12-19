@@ -4,6 +4,10 @@ import madminersLogo from "../Assets/Projects/logos/madminers.png";
 import theeranLogo from "../Assets/Projects/logos/theeran.png";
 import restroLogo from "../Assets/Projects/logos/restro.png";
 import taskifyLogo from "../Assets/Projects/logos/taskify.png";
+import hisabkitabLogo from "../Assets/Projects/logos/hisabkitab.png";
+import yatraosLogo from "../Assets/Projects/logos/yatraos.png";
+import hisabkitab from "../Assets/Projects/hisabkitab.jpg";
+import yatraos from "../Assets/Projects/yatraos.jpg";
 import restro from "../Assets/Projects/restro.jpg";
 import loanlodge from "../Assets/Projects/loanlodge.jpg";
 import madminers from "../Assets/Projects/madminers.jpg";
@@ -11,7 +15,7 @@ import taskify from "../Assets/Projects/taskify.jpg";
 import theeran from "../Assets/Projects/theeran.jpg";
 
 export const PROJECT_STATS = [
-  ["6", "Projects shipped"],
+  ["8", "Projects built"],
   ["Web + mobile + Figma", "Product surfaces"],
   ["Client + personal", "Real-world builds"],
 ];
@@ -86,7 +90,7 @@ export const PROJECT_ITEMS = [
     accent: "accent" as const,
     imgPath: theeran,
     browser: true,
-    status: "Live",
+    status: "Live · Web + iOS + Android",
     title: "Theeran Store",
     logo: { kind: "image", src: theeranLogo, padded: true } as ProjectLogoData,
     description:
@@ -95,10 +99,13 @@ export const PROJECT_ITEMS = [
       "Search, categories, promotions and weekly discounts",
       "Email-verified customer access to the catalogue",
       "WooCommerce checkout with myPOS card payments",
+      "Theeran Supermarche mobile app on Google Play and the App Store",
     ],
-    tags: ["WordPress", "WooCommerce", "Grocery", "Payments"],
+    tags: ["WordPress", "WooCommerce", "Grocery", "Mobile app"],
     url: "https://theeran.store",
     urlLabel: "theeran.store",
+    playLink: "https://play.google.com/store/apps/details?id=com.theeran.myapp",
+    appStoreLink: "https://apps.apple.com/us/app/theeran-supermarche/id6790250826",
     ghLink: "#",
     designLink: "#",
   },
@@ -114,13 +121,55 @@ export const PROJECT_ITEMS = [
     highlights: [
       "Dine-in, takeaway and delivery order flows",
       "QR menus, KOT/BOT printing and table management",
-      "Mobile experience built with Flutter",
+      "Companion mobile app available alongside the web dashboard",
     ],
-    tags: ["Flutter", "POS", "SaaS", "Restaurant tech"],
+    tags: ["POS", "SaaS", "Restaurant tech", "Mobile app"],
     url: "https://www.restronp.com",
     urlLabel: "restronp.com",
     ghLink: "#",
     demoLink: "#",
+    designLink: "#",
+  },
+  {
+    accent: "accent" as const,
+    imgPath: hisabkitab,
+    browser: true,
+    status: "Live",
+    title: "Hisab Kitab",
+    logo: { kind: "image", src: hisabkitabLogo, padded: true } as ProjectLogoData,
+    description:
+      "Cloud-based POS, inventory and billing software for Nepali businesses. Manage customers, suppliers and products, run sales, purchases and returns, track cash, bank and expenses, and issue invoices across branches and staff.",
+    highlights: [
+      "POS, inventory, billing and invoicing in one place",
+      "Multiple branches with staff roles and permissions",
+      "Barcode printing and scanning, bulk Excel/CSV import",
+      "Reports, HR (attendance, leave, payroll) and an online store",
+    ],
+    tags: ["POS", "Inventory", "Billing", "SaaS"],
+    url: "https://www.hisab-kitab.app",
+    urlLabel: "hisab-kitab.app",
+    playLink: "https://play.google.com/store/apps/details?id=com.zylux.hisabkitab",
+    ghLink: "#",
+    designLink: "#",
+  },
+  {
+    accent: "brand" as const,
+    imgPath: yatraos,
+    browser: true,
+    status: "Preview · Pilot opening soon",
+    title: "YatraOS",
+    logo: { kind: "image", src: yatraosLogo } as ProjectLogoData,
+    description:
+      "Bus booking and counter management for Nepal's bus operators and the people who travel with them. Travellers compare buses and pick the exact seat; operators get a counter screen with live seat sync across counters.",
+    highlights: [
+      "Route search and seat layout without needing an account",
+      "Live seat sync so a seat can't be sold twice",
+      "Operator manifests, daily sales and occupancy reports",
+    ],
+    tags: ["SaaS", "Transport", "Booking"],
+    url: "https://yatraos.bhusalshiva.com.np",
+    urlLabel: "yatraos.bhusalshiva.com.np",
+    ghLink: "#",
     designLink: "#",
   },
 ];
