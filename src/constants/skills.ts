@@ -285,7 +285,7 @@ export const SKILL_BRAND_COLORS: Record<string, string> = {
 };
 
 export const SKILL_CARD_CLASS =
-  "group flex min-h-32 flex-col items-center justify-center gap-3 rounded-[1.15rem] border border-white/10 bg-white/[0.055] p-4 text-center shadow-2xl shadow-black/10 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-glow";
+  "group flex min-h-32 flex-col items-center justify-center gap-3 rounded-[1.15rem] border border-white/10 bg-white/[0.055] p-4 text-center shadow-lg shadow-black/10 transition duration-300 hover:-translate-y-1 hover:shadow-glow";
 
 export const SKILL_IMAGE_CLASS =
   "h-10 w-10 object-contain transition group-hover:scale-110";

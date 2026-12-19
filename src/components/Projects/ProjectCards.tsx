@@ -3,7 +3,7 @@ import Image, { type StaticImageData } from "next/image";
 import { motion } from "framer-motion";
 import { CgWebsite } from "react-icons/cg";
 import { BsArrowUpRight, BsGithub } from "react-icons/bs";
-import { FaGooglePlay } from "react-icons/fa";
+import { FaApple, FaGooglePlay } from "react-icons/fa";
 import ProjectLogo, { type ProjectLogoData } from "./ProjectLogo";
 import { PartyPop, SHOT_IMAGE_CLASS, ShotOverlay } from "../Effects/PhotoFx";
 import {
@@ -24,6 +24,7 @@ type ProjectCardProps = {
   isBlog?: boolean;
   logo?: ProjectLogoData;
   playLink?: string;
+  appStoreLink?: string;
   status?: string;
   tags?: string[];
   title: string;
@@ -48,6 +49,7 @@ function ProjectCards({
   isBlog,
   logo,
   playLink,
+  appStoreLink,
   status,
   tags,
   title,
@@ -62,6 +64,8 @@ function ProjectCards({
   // Status colours from the shared palette: live = success, client work = info.
   const tone = status?.startsWith("Client")
     ? { chip: "border-info/50 text-info-fg", dot: "bg-info-fg" }
+    : status?.startsWith("Preview")
+    ? { chip: "border-warn/50 text-warn", dot: "bg-warn" }
     : { chip: "border-success/50 text-success-fg", dot: "bg-success-fg" };
 
   return (
@@ -203,6 +207,16 @@ function ProjectCards({
               className={`${pill} border border-white/10 bg-white/[0.06] text-white hover:border-accent/45 hover:text-accent`}
             >
               <FaGooglePlay /> Google Play
+            </a>
+          )}
+          {appStoreLink && (
+            <a
+              href={appStoreLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${pill} border border-white/10 bg-white/[0.06] text-white hover:border-accent/45 hover:text-accent`}
+            >
+              <FaApple /> App Store
             </a>
           )}
           {ghLink && ghLink !== "#" && (
