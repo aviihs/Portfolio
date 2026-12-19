@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { AiOutlineClose } from "react-icons/ai";
 import ThemeToggle from "./Layout/ThemeToggle";
+import ScrollProgress from "./Effects/ScrollProgress";
 import {
   NAV_ITEMS,
   SITE_AUTHOR,
@@ -149,6 +150,9 @@ function NavBar() {
         </button>
         </div>
       </nav>
+
+      {/* Scroll progress sits on the nav's bottom edge */}
+      <ScrollProgress />
 
       {isClient &&
         createPortal(
