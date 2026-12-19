@@ -1,19 +1,26 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Particles from "react-tsparticles";
 
 function Particle() {
+  const [enabled, setEnabled] = useState(false);
+  useEffect(() => {
+    const small = window.matchMedia("(max-width: 767px)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setEnabled(!small && !reduced);
+  }, []);
+  if (!enabled) return null;
   return (
     <Particles
       id="tsparticles"
       params={{
         particles: {
           number: {
-            value: 160,
+            value: 70,
             density: {
               enable: true,
-              value_area: 1500,
+              value_area: 1800,
             },
           },
           line_linked: {

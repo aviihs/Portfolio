@@ -5,11 +5,14 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
-import { AiOutlineClose } from "react-icons/ai";
+import { AiOutlineClose, AiOutlineMail } from "react-icons/ai";
+import { BsGeoAlt } from "react-icons/bs";
+import { CONTACT_EMAIL } from "../constants/home";
 import ThemeToggle from "./Layout/ThemeToggle";
 import ScrollProgress from "./Effects/ScrollProgress";
 import {
   NAV_ITEMS,
+  RESUME_PDF_PATH,
   SITE_AUTHOR,
   SOCIAL_LINKS,
 } from "../constants/site";
@@ -103,6 +106,35 @@ function NavBar() {
           : "bg-transparent"
       }`}
     >
+      {/* Slim info bar, desktop only; folds away once the page scrolls */}
+      <div
+        className={`hidden overflow-hidden border-b border-white/10 bg-ink/60 text-xs text-white/65 transition-all duration-300 md:block ${
+          scrolled ? "max-h-0 border-transparent opacity-0" : "max-h-10 opacity-100"
+        }`}
+      >
+        <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <p className="m-0 flex items-center gap-4">
+            <span className="inline-flex items-center gap-1.5"><BsGeoAlt className="text-accent" /> Kathmandu, Nepal</span>
+            <span className="text-white/25">|</span>
+            <span>Freelance / remote collaboration</span>
+          </p>
+          <div className="flex items-center gap-5">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-1.5 text-white/65 no-underline transition hover:text-accent">
+              <AiOutlineMail className="text-sm text-accent" /> {CONTACT_EMAIL}
+            </a>
+            <a href={RESUME_PDF_PATH} download className="text-white/65 no-underline transition hover:text-accent">
+              Resume ↓
+            </a>
+            <span className="flex items-center gap-3">
+              {SOCIAL_LINKS.map(({ href, label, icon: Icon }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="text-sm text-white/55 transition hover:text-accent">
+                  <Icon />
+                </a>
+              ))}
+            </span>
+          </div>
+        </div>
+      </div>
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <Link href="/" className="inline-flex items-center gap-3 text-white no-underline">
           <span className="text-3xl font-black tracking-tight text-accent" aria-label={SITE_AUTHOR}>

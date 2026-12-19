@@ -8,14 +8,14 @@ import {
 
 function Techstack() {
   return (
-    <div className="grid grid-cols-2 gap-4 pb-12 sm:grid-cols-3 lg:grid-cols-6">
+    <div className="grid grid-cols-2 gap-4 pb-12 [content-visibility:auto] [contain-intrinsic-size:600px] sm:grid-cols-3 lg:grid-cols-6">
       {TECH_ITEMS.map((item) => {
         const Icon = item.icon;
 
         return (
           <div className={`${SKILL_CARD_CLASS} hover:border-accent/45`} key={item.label}>
             {item.image ? (
-              <img src={item.image} alt={item.alt} className={SKILL_IMAGE_CLASS} />
+              <img src={item.image} alt={item.alt} width={40} height={40} loading="lazy" decoding="async" className={SKILL_IMAGE_CLASS} />
             ) : Icon ? (
               <Icon
                 style={{ color: SKILL_BRAND_COLORS[item.label] }}

@@ -1,25 +1,32 @@
 "use client";
 
-import { PartyPop } from "../Effects/PhotoFx";
-import React from "react";
 import { motion } from "framer-motion";
+import { BsArrowUpRight, BsBoxes, BsDatabase, BsLightning, BsPalette } from "react-icons/bs";
 import Particle from "../Particle";
-import Github from "./Github";
-import Techstack from "./Techstack";
+import ProfilePhoto from "../Effects/ProfilePhoto";
 import Aboutcard from "./AboutCard";
-import laptopImg from "../../Assets/about.png";
+import Techstack from "./Techstack";
 import Toolstack from "./Toolstack";
-import { BsArrowUpRight } from "react-icons/bs";
-import {
-  ABOUT_COPY,
-  ABOUT_HIGHLIGHTS,
-  ABOUT_METRICS,
-} from "../../constants/about";
-import {
-  fadeUp,
-  scaleIn,
-  viewportFadeUp,
-} from "../../constants/animations";
+import LazyGithub from "./LazyGithub";
+import { Reveal, Stagger, StaggerItem } from "../Effects/Motion";
+import { ABOUT_COPY } from "../../constants/about";
+import { fadeUp } from "../../constants/animations";
+
+const FACTS = [
+  ["Based in", "Kathmandu, Nepal"],
+  ["Studying", "BSc. CSIT, Patan Multiple Campus"],
+  ["Focus", "Full-stack & mobile products"],
+  ["Works", "Remotely, with clients worldwide"],
+];
+
+const PRINCIPLES = [
+  { icon: BsBoxes, title: "Architecture first", text: "How the pieces fit together, thought through before the first line of code." },
+  { icon: BsPalette, title: "Experience matters", text: "Clear flows and interfaces that feel obvious to use on any screen." },
+  { icon: BsDatabase, title: "Sensible data", text: "Database structures that stay simple as the product grows." },
+  { icon: BsLightning, title: "Fast and maintainable", text: "Performance-minded builds that are still easy to change next year." },
+];
+
+const card = "rounded-2xl border border-white/10 bg-white/[0.055] shadow-xl shadow-black/10";
 
 function About() {
   return (
@@ -28,128 +35,94 @@ function About() {
       <main className="min-h-screen overflow-hidden px-4 py-28 text-white sm:px-6 lg:px-8">
         <div className="pointer-events-none fixed inset-0 -z-10 page-bg" />
         <div className="mx-auto max-w-7xl">
-          <section className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
-            <motion.div
-              {...fadeUp}
-            >
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-xs font-black uppercase tracking-[0.24em] text-accent backdrop-blur">
+          <section className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+            <motion.div {...fadeUp}>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-xs font-black uppercase tracking-[0.24em] text-accent">
                 {ABOUT_COPY.eyebrow}
               </span>
-              <h1 data-gsap="title" className="mt-6 max-w-4xl text-5xl font-black leading-tight sm:text-7xl">
+              <h1 data-gsap="title" className="mt-6 max-w-3xl text-4xl font-black leading-tight sm:text-6xl">
                 {ABOUT_COPY.titleLead}{" "}
-                <strong className="text-accent">
-                  {ABOUT_COPY.titleAccent}
-                </strong>
+                <strong className="text-accent">{ABOUT_COPY.titleAccent}</strong>
               </h1>
-              <p className="mt-5 max-w-2xl text-base leading-8 text-white/65 sm:text-lg">
-                {ABOUT_COPY.intro}
-              </p>
+              <p className="mt-5 max-w-2xl text-base leading-8 text-white/65 sm:text-lg">{ABOUT_COPY.intro}</p>
+              <p className="mt-4 max-w-2xl leading-8 text-white/65">{ABOUT_COPY.story}</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href="/project"
-                  className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 font-black text-ink no-underline transition hover:-translate-y-1 hover:bg-white"
-                >
+                <a href="/project" className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 font-black text-ink no-underline transition hover:-translate-y-1">
                   {ABOUT_COPY.primaryCta} <BsArrowUpRight />
                 </a>
-                <a
-                  href="/resume"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-5 py-3 font-bold text-white no-underline transition hover:border-accent/45 hover:text-accent"
-                >
-                  {ABOUT_COPY.secondaryCta} <BsArrowUpRight />
+                <a href="/contact" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-5 py-3 font-bold text-white no-underline transition hover:-translate-y-1 hover:border-accent/45 hover:text-accent">
+                  Get in touch <BsArrowUpRight />
                 </a>
               </div>
             </motion.div>
             <motion.div
-              {...scaleIn}
-              className="group relative mx-auto w-full max-w-lg"
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              className="mx-auto w-full max-w-sm"
             >
-              <PartyPop />
-              <div className="absolute inset-6 rounded-[2rem] bg-accent/10 blur-3xl" />
-              <div className="relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-white/[0.055] p-6 shadow-2xl shadow-black/20 backdrop-blur-xl">
-                <img src={laptopImg.src} alt="about" className="mx-auto w-full max-w-sm transition duration-500 group-hover:scale-105" />
-                <div className="mt-6 grid grid-cols-2 gap-3">
-                  {ABOUT_METRICS.map(([value, label]) => (
-                    <motion.div
-                      key={label}
-                      whileHover={{ y: -4 }}
-                      className="rounded-2xl border border-white/10 bg-ink/45 p-4"
-                    >
-                      <div className="text-lg font-black text-accent">
-                        {value}
-                      </div>
-                      <div className="mt-1 text-xs text-white/50">{label}</div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
+              <ProfilePhoto />
             </motion.div>
           </section>
 
-          <section className="mt-16 grid gap-5 md:grid-cols-3">
-            {ABOUT_HIGHLIGHTS.map((item, index) => {
-              const Icon = item.icon;
+          <Stagger className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {FACTS.map(([k, v]) => (
+              <StaggerItem key={k} className={`${card} p-5`}>
+                <p className="m-0 text-xs font-black uppercase tracking-[0.18em] text-white/45">{k}</p>
+                <p className="m-0 mt-2 font-bold">{v}</p>
+              </StaggerItem>
+            ))}
+          </Stagger>
 
-              return (
-              <motion.article
-                key={item.title}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: index * 0.08 }}
-                whileHover={{ y: -8 }}
-                className="rounded-[1.35rem] border border-white/10 bg-white/[0.055] p-5 shadow-2xl shadow-black/20 backdrop-blur-xl"
-              >
-                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-accent text-xl text-ink">
-                  <Icon />
-                </div>
-                <h3 className="mt-5 text-xl font-black">{item.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-white/60">
-                  {item.text}
-                </p>
-              </motion.article>
-              );
-            })}
-          </section>
-
-          <section className="mt-16 grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
-            <motion.div
-              {...viewportFadeUp}
-            >
-              <h2 className="mb-5 text-3xl font-black sm:text-5xl">
-                {ABOUT_COPY.storyTitleLead}{" "}
-                <strong className="text-accent">
-                  {ABOUT_COPY.storyTitleAccent}
-                </strong>
+          <section className="mt-24">
+            <Reveal>
+              <p className="m-0 text-xs font-black uppercase tracking-[0.24em] text-accent">How I think</p>
+              <h2 data-gsap="title" className="mt-3 max-w-2xl text-3xl font-black sm:text-4xl">
+                Products are more than code.
               </h2>
-              <p className="text-sm leading-7 text-white/60 sm:text-base">
-                {ABOUT_COPY.story}
-              </p>
-            </motion.div>
-            <motion.div
-              {...viewportFadeUp}
-            >
-              <Aboutcard />
-            </motion.div>
+            </Reveal>
+            <Stagger className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {PRINCIPLES.map(({ icon: Icon, title, text }) => (
+                <StaggerItem key={title} className={`${card} p-6 transition hover:-translate-y-1 hover:border-accent/40`}>
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-accent/15 text-xl text-accent">
+                    <Icon />
+                  </span>
+                  <h3 className="mt-4 text-lg font-black">{title}</h3>
+                  <p className="mt-2 text-sm leading-7 text-white/60">{text}</p>
+                </StaggerItem>
+              ))}
+            </Stagger>
           </section>
 
-          <h2 className="mb-8 mt-20 text-center text-3xl font-black sm:text-5xl">
-            {ABOUT_COPY.skillTitleLead}{" "}
-            <strong className="text-accent">
-              {ABOUT_COPY.skillTitleAccent}{" "}
-            </strong>
-          </h2>
- 
-          <Techstack />
+          <section className="mt-24 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+            <Reveal>
+              <p className="m-0 text-xs font-black uppercase tracking-[0.24em] text-accent">The person</p>
+              <h2 data-gsap="title" className="mt-3 text-3xl font-black sm:text-4xl">
+                A little more about me.
+              </h2>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <Aboutcard />
+            </Reveal>
+          </section>
 
-          <h2 className="mb-8 mt-8 text-center text-3xl font-black sm:text-5xl">
-            <strong className="text-accent">
-              {ABOUT_COPY.toolsTitleLead}
-            </strong>{" "}
-            {ABOUT_COPY.toolsTitleRest}
-          </h2>
-          <Toolstack />
+          <section className="mt-24">
+            <Reveal>
+              <p className="m-0 text-xs font-black uppercase tracking-[0.24em] text-accent">Toolbox</p>
+              <h2 data-gsap="title" className="mt-3 text-3xl font-black sm:text-4xl">
+                {ABOUT_COPY.skillTitleLead} {ABOUT_COPY.skillTitleAccent}
+              </h2>
+            </Reveal>
+            <div className="mt-8">
+              <Techstack />
+            </div>
+            <h3 className="mb-6 text-2xl font-black">
+              {ABOUT_COPY.toolsTitleLead} {ABOUT_COPY.toolsTitleRest}
+            </h3>
+            <Toolstack />
+          </section>
 
-          <Github />
+          <LazyGithub />
         </div>
       </main>
     </>
